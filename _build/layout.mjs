@@ -118,6 +118,7 @@ ${hreflang}
 <meta property="og:site_name" content="WORLD IS YOUR IT">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#04050a">
+${path === '/' ? '<meta name="msvalidate.01" content="6B2C75DA5A4085C03704179400C9DC91">' : ''}
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/css/site.css?v=${UPDATED}">
 ${ld}
