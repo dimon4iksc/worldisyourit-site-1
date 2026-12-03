@@ -1,0 +1,5 @@
+# GitHub Pages (Jekyll): не публікувати службові файли
+exclude:
+  - README.md
+  - worker
+  - .gitattributes

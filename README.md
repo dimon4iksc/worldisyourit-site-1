@@ -1,21 +1,45 @@
-# WORLD IS YOUR IT — сайт
+# WORLD IS YOUR IT — сайт (worldisyourit.com)
 
-## Завантаження на хостинг
-Залийте ВСІ файли та папки з цього архіву в корінь сайту (index.html має лежати в корені).
-Відкривати index.html подвійним кліком не варто — глобус завантажує текстури, і браузер блокує це з file://. Перевіряйте вже на хостингу.
+Багатосторінковий статичний сайт для GitHub Pages. HTML-сторінки **генеруються** — не редагуйте `index.html` та інші сторінки вручну.
 
-## 1. Заявки в Telegram (5 хвилин, безкоштовно)
-Токен бота НЕ можна вставляти в index.html — його побачить будь-хто. Тому є Worker:
-1. dash.cloudflare.com → Workers & Pages → Create → Worker → Edit code → вставте вміст `worker/telegram-lead-worker.js` → Deploy.
-2. Worker → Settings → Variables and Secrets: додайте `TG_TOKEN` (Secret), `TG_CHAT_ID` (`-5421259694`), за бажанням `ALLOWED_ORIGIN` (адреса вашого сайту).
-3. Скопіюйте адресу воркера (https://назва.акаунт.workers.dev) і вставте в index.html: `const LEAD_ENDPOINT='...'`.
-Поки LEAD_ENDPOINT порожній, форма відкриває Telegram із готовим текстом заявки.
-Бот має бути доданий у групу з chat id.
+## Структура
+- `_build/` — джерела (GitHub Pages/Jekyll цю папку не публікує):
+  - `layout.mjs` — head, меню, футер, контакти (`EMAIL`, `PHONE`…), список послуг
+  - `content.mjs` — кейси, логотипи клієнтів, гарантії, FAQ, відгуки
+  - `blog.mjs` — статті блогу
+  - `build.mjs` — усі сторінки, sitemap.xml, robots.txt
+  - `src/base.css`, `src/extra.css`, `src/main.js`, `src/globe.js` → збираються в `assets/css/site.css` і `assets/js/site.js`
+  - `serve.mjs` — локальний перегляд
+  - `original-index.html` — стара односторінкова версія (резервна копія)
 
-## 2. Замініть YOUR-DOMAIN.com
-У index.html знайдіть `YOUR-DOMAIN.com` (3 місця: canonical, og:image) і впишіть свій домен.
+## Як змінити і зібрати
+```
+node _build/build.mjs      # перезбирає всі сторінки
+node _build/serve.mjs      # перегляд на http://localhost:8080
+```
+Нова стаття: додайте об'єкт у `_build/blog.mjs` і перезберіть — сторінка і sitemap оновляться самі.
 
-## 3. Свої картинки
-- `assets/cases/proshpalery.webp`, `carlux.webp`, `esteticderm.webp` — скріншоти сайтів (~1200×800)
-- `assets/dmytro.webp` — ваше фото (квадрат)
-Поки файлів немає, показуються емодзі та літера «Д».
+## Налаштування в `_build/src/main.js`
+- `LEAD_ENDPOINT` — адреса Cloudflare Worker для заявок (див. нижче). Поки порожньо — форма відкриває Telegram з готовим текстом.
+- `GTM_ID` — Google Tag Manager (`GTM-5XG8JN3X`). Завантажується тільки після згоди в cookie-банері. Це тег Google потоку GA4 (G-WNRXPXEMV6); події йдуть через `gtag('event')`: `generate_lead` (параметри `form`, `lead_ok`), `site_check` (параметр `domain`).
+
+## Заявки в Telegram (бот + Cloudflare Worker)
+Усі форми (заявка, бриф, комерційна пропозиція, перевірка сайту) автоматично надсилають заявку в Telegram через бота. Токен бота зберігається тільки в Cloudflare, у коді сайту його немає.
+1. @BotFather → `/newbot` → токен. Напишіть боту `/start`. Свій chat id — у @userinfobot.
+2. dash.cloudflare.com → Workers & Pages → Create → Worker → Deploy → Edit code → вставте `worker/telegram-lead-worker.js` → Deploy.
+3. Settings → Variables and Secrets: `TG_TOKEN` (Secret), `TG_CHAT_ID` (Text). За потреби `ALLOWED_ORIGIN` (домени через кому).
+4. Відкрийте адресу воркера в браузері: має бути «Worker працює ✅» і «є / є».
+5. Вставте адресу воркера в `LEAD_ENDPOINT` і перезберіть.
+
+Захист від спаму: приймаються заявки тільки з worldisyourit.com (і localhost:8080 для тесту), не більше 6 за 10 хв з однієї IP.
+Якщо воркер недоступний, форма, як і раніше, відкриває Telegram з готовим текстом.
+
+## Інше
+- `PSI_KEY` у `_build/src/fx.js` — ключ Google PageSpeed API для сторінки `/check/`.
+- `/proposal/` — комерційна пропозиція з калькулятора (закрита від індексації).
+
+## Картинки
+- `assets/dmytro.webp` — фото засновника (квадрат, від 400×400). Поки немає — показується літера «Д».
+- `_build/_spare/` — невикористані картинки й нотатки (не публікуються).
+- `_config.yml` — каже GitHub Pages не публікувати README і папку worker.
+- `assets/clients/` — логотипи та прев'ю клієнтів (взяті з їхніх сайтів).

@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WORLD IS YOUR IT — Сайти що продають | Дмитро Пахай</title>
+<meta name="description" content="Веб-студія WORLD IS YOUR IT — створюємо сайти під ключ: швидко, доступно, з результатом. Реальні кейси: proshpalery.com.ua, carlux.com.ua, esteticderm.lviv.ua">
+<meta property="og:title" content="WORLD IS YOUR IT — Сайти під ключ">
+<meta property="og:description" content="Запускаємо сайти від 3 днів. Від $150. Реальні кейси — реальний результат.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#04050a">
+<link rel="canonical" href="https://YOUR-DOMAIN.com/">
+<meta property="og:image" content="https://YOUR-DOMAIN.com/assets/og.jpg">
+<meta property="og:locale" content="uk_UA">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"WORLD IS YOUR IT","description":"Веб-студія зі Львова: сайти під ключ від $150, запуск від 3 днів","founder":{"@type":"Person","name":"Дмитро Пахай"},"areaServed":"UA","address":{"@type":"PostalAddress","addressLocality":"Львів","addressCountry":"UA"},"telephone":"+380965494301","priceRange":"$150–$500+","sameAs":["https://t.me/Dmitropahay","https://instagram.com/worldisyourit"]}</script>
+<style>
+/* ═══ RESET ═══ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+
+/* ═══ VARIABLES ═══ */
+:root{
+  --bg:#04050a;
+  --bg2:#070a12;
+  --card:#0b0e1a;
+  --card2:#0d1120;
+  --border:rgba(100,130,200,0.1);
+  --border2:rgba(100,130,200,0.18);
+  --t1:#e8ecf5;
+  --t2:#6a7490;
+  --t3:#4a5270;
+  --accent:#4f7cff;
+  --accent2:#7aa3ff;
+  --silver:#8fa8d8;
+  --glow:rgba(79,124,255,0.15);
+  --glow2:rgba(79,124,255,0.08);
+}
+
+/* ═══ BASE ═══ */
+body{
+  background:var(--bg);
+  color:var(--t1);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,'Helvetica Neue',sans-serif;
+  font-size:16px;line-height:1.6;
+  overflow-x:hidden;
+  cursor:auto;
+}
+@media(pointer:coarse){body{cursor:auto}#cr,#cd{display:none!important}}
+
+/* ═══ CURSOR ═══ */
+#cr{position:fixed;top:0;left:0;width:36px;height:36px;border:1.5px solid rgba(79,124,255,.5);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);transition:width .22s,height .22s,background .22s,border-color .22s;will-change:transform}
+#cd{position:fixed;top:0;left:0;width:5px;height:5px;background:var(--accent2);border-radius:50%;pointer-events:none;z-index:99999;transform:translate(-50%,-50%);will-change:transform}
+body.ch #cr{width:56px;height:56px;background:rgba(79,124,255,.08);border-color:rgba(79,124,255,.8)}
+
+/* ═══ PRELOADER ═══ */
+#pl{position:fixed;inset:0;background:#020308;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;transition:opacity .55s,transform .55s}
+#pl-logo{font-size:clamp(1.1rem,3.5vw,1.8rem);font-weight:800;letter-spacing:.12em;color:var(--t1);opacity:0;transition:opacity .4s;text-align:center;line-height:1.3}
+#pl-logo span{display:block;font-size:.7em;font-weight:400;color:var(--t2);letter-spacing:.2em;margin-top:4px}
+#pl-track{width:140px;height:1px;background:rgba(79,124,255,.15);position:relative;overflow:hidden}
+#pl-fill{position:absolute;top:0;left:0;height:100%;width:0;background:linear-gradient(90deg,var(--accent),var(--accent2))}
+#pl-pct{font-size:.7rem;letter-spacing:.18em;color:var(--t3);font-weight:500}
+
+/* ═══ NAV ═══ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:1000;height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,5vw,64px);background:rgba(4,5,10,.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+#nav-logo{font-size:.95rem;font-weight:800;letter-spacing:.1em;color:var(--t1);text-decoration:none;cursor:auto;white-space:nowrap;display:flex;align-items:center;gap:10px}
+#nav-logo-icon{width:28px;height:28px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:900;color:#fff;letter-spacing:-.01em;flex-shrink:0}
+#nav-links{display:flex;list-style:none;gap:clamp(16px,2.5vw,34px)}
+#nav-links a{color:var(--t2);text-decoration:none;font-size:.85rem;font-weight:500;cursor:auto;transition:color .2s;letter-spacing:.02em}
+#nav-links a:hover,#nav-links a.active{color:var(--t1)}
+#nav-btn{padding:9px 22px;background:linear-gradient(135deg,var(--accent),#3a65e8);border:none;border-radius:100px;font-size:.82rem;font-weight:700;color:#fff;text-decoration:none;cursor:auto;transition:opacity .2s,transform .15s;white-space:nowrap;letter-spacing:.02em;box-shadow:0 4px 20px rgba(79,124,255,.3)}
+#nav-btn:hover{opacity:.88}
+#hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:auto;padding:4px}
+#hbg span{display:block;width:22px;height:1.5px;background:var(--t2);transition:.3s}
+#mmenu{display:none;position:fixed;top:66px;left:0;right:0;background:rgba(4,5,10,.98);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:24px clamp(16px,5vw,64px) 32px;z-index:998;flex-direction:column;gap:4px}
+#mmenu a{color:var(--t2);text-decoration:none;font-size:1.1rem;font-weight:500;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.04);display:block;cursor:auto}
+#mmenu .mm-cta{border:1px solid rgba(79,124,255,.3);border-radius:100px;text-align:center;padding:14px 20px;margin-top:12px;color:var(--t1);font-weight:700;background:rgba(79,124,255,.08)}
+
+/* ═══ PAGES ═══ */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ═══ SHARED ═══ */
+.sec{padding:clamp(64px,8vw,110px) clamp(16px,6vw,80px)}
+.ey{display:flex;align-items:center;gap:10px;font-size:.72rem;font-weight:700;color:var(--accent2);letter-spacing:.2em;text-transform:uppercase;margin-bottom:16px}
+.ey::before{content:'';display:block;width:20px;height:1px;background:var(--accent);opacity:.6}
+.st{font-size:clamp(1.9rem,4.2vw,3.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em;color:var(--t1);max-width:800px;margin-bottom:14px}
+.ss{font-size:.975rem;color:var(--t2);max-width:520px;line-height:1.65;margin-bottom:52px}
+
+/* ═══ MARQUEE ═══ */
+.mq{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:12px 0;background:rgba(79,124,255,.03)}
+.mq-t{display:flex;width:max-content;animation:mqs 30s linear infinite}
+.mq-t s2{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.15em;color:var(--t3);padding:0 24px;text-transform:uppercase;white-space:nowrap}
+.mq-t .dot{color:var(--accent);opacity:.5;padding:0 4px}
+@keyframes mqs{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══ HERO ═══ */
+#hero{min-height:100vh;display:flex;align-items:center;padding:100px clamp(16px,6vw,80px) 72px;position:relative;overflow:hidden}
+/* animated gradient bg */
+#hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 70% 50%,rgba(79,124,255,.08) 0%,transparent 70%),radial-gradient(ellipse 40% 60% at 30% 80%,rgba(60,100,220,.05) 0%,transparent 60%);pointer-events:none}
+#globe-c{position:absolute;right:clamp(-60px,-4vw,0px);top:50%;transform:translateY(-50%);width:min(50vw,640px);height:min(50vw,640px);opacity:1;pointer-events:none}
+#hi{position:relative;z-index:2;max-width:640px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 8px;border:1px solid rgba(79,124,255,.25);border-radius:100px;font-size:.72rem;font-weight:700;color:var(--accent2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:28px;background:rgba(79,124,255,.07)}
+.bdot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pd 2s ease-in-out infinite}
+@keyframes pd{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.6)}}
+#hero h1{font-size:clamp(2.4rem,5.2vw,4.5rem);font-weight:800;line-height:1.07;letter-spacing:-.03em;color:var(--t1);margin-bottom:22px}
+#hero h1 em{font-style:italic;background:linear-gradient(135deg,var(--accent2),#a0c0ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hp{font-size:clamp(.975rem,1.4vw,1.1rem);color:var(--t2);max-width:460px;line-height:1.65;margin-bottom:38px}
+.hbtns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-p{padding:14px 32px;background:linear-gradient(135deg,var(--accent),#3a65e8);color:#fff;border:none;border-radius:100px;font-size:.9375rem;font-weight:700;cursor:auto;transition:opacity .2s,transform .15s;display:inline-flex;align-items:center;gap:9px;text-decoration:none;box-shadow:0 6px 24px rgba(79,124,255,.35)}
+.btn-p:hover{opacity:.88}
+.btn-s{padding:13px 28px;border:1px solid rgba(100,130,200,.2);border-radius:100px;color:var(--t1);font-size:.9375rem;font-weight:600;background:rgba(79,124,255,.05);cursor:auto;display:inline-flex;align-items:center;gap:9px;text-decoration:none;transition:border-color .2s,background .2s}
+.btn-s:hover{border-color:rgba(79,124,255,.4);background:rgba(79,124,255,.1)}
+.stats{display:flex;gap:36px;margin-top:48px;flex-wrap:wrap;padding-top:32px;border-top:1px solid var(--border)}
+.sn{font-size:1.9rem;font-weight:800;color:var(--t1);line-height:1;letter-spacing:-.03em;background:linear-gradient(135deg,var(--t1),var(--accent2));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.sl{font-size:.78rem;color:var(--t2);margin-top:4px}
+/* trust badges row */
+.trust-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.tbadge{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;background:rgba(79,124,255,.06);border:1px solid var(--border);border-radius:100px;font-size:.75rem;color:var(--t2)}
+.tbadge svg{width:13px;height:13px;color:var(--accent)}
+
+/* ═══ BENTO ═══ */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.bc{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:34px 28px;position:relative;overflow:hidden;transition:border-color .3s,transform .3s}
+.bc::before{content:'';position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(79,124,255,.1),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none;border-radius:20px}
+.bc:hover::before{opacity:1}
+.bc:hover{border-color:rgba(79,124,255,.3);transform:translateY(-2px)}
+.bc-num{font-size:2.8rem;font-weight:800;color:rgba(79,124,255,.08);line-height:1;margin-bottom:18px;letter-spacing:-.04em}
+.bc-ico{width:42px;height:42px;background:rgba(79,124,255,.1);border:1px solid rgba(79,124,255,.2);border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.bc-ico svg{width:19px;height:19px;color:var(--accent2)}
+.bc-t{font-size:1.1rem;font-weight:700;color:var(--t1);margin-bottom:9px;line-height:1.3}
+.bc-d{font-size:.875rem;color:var(--t2);line-height:1.65}
+
+/* ═══ CASES ═══ */
+.cases-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:48px}
+.case-card{background:var(--card);border:1px solid var(--border);border-radius:20px;overflow:hidden;transition:border-color .3s,transform .3s;cursor:auto}
+.case-card:hover{border-color:rgba(79,124,255,.3);transform:translateY(-3px)}
+.case-preview{height:190px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.case-preview .emoji{font-size:3rem;position:relative;z-index:1}
+.case-preview .site-label{position:absolute;bottom:12px;left:14px;right:14px;background:rgba(4,5,10,.8);backdrop-filter:blur(8px);border:1px solid var(--border2);border-radius:8px;padding:7px 12px;display:flex;align-items:center;justify-content:space-between}
+.case-preview .site-label a{font-size:.72rem;font-weight:600;color:var(--accent2);text-decoration:none;cursor:auto;letter-spacing:.04em}
+.case-preview .live-dot{width:6px;height:6px;border-radius:50%;background:#22c55e;animation:ld 1.5s ease-in-out infinite}
+@keyframes ld{0%,100%{opacity:1}50%{opacity:.3}}
+.case-info{padding:20px 22px}
+.case-niche{font-size:.7rem;font-weight:700;color:var(--accent2);letter-spacing:.14em;text-transform:uppercase;margin-bottom:7px}
+.case-name{font-size:1.05rem;font-weight:700;color:var(--t1);margin-bottom:8px}
+.case-desc{font-size:.845rem;color:var(--t2);line-height:1.55}
+.case-tags{display:flex;flex-wrap:wrap;gap:6px;padding:0 22px 20px}
+.ctag{padding:3px 10px;background:rgba(79,124,255,.07);border:1px solid rgba(79,124,255,.15);border-radius:100px;font-size:.72rem;color:var(--accent2)}
+
+/* ═══ TIMELINE ═══ */
+.tl{max-width:800px;margin:0 auto}
+.tl-steps{position:relative;padding-left:28px}
+.tl-steps::before{content:'';position:absolute;left:6px;top:12px;bottom:12px;width:1px;background:linear-gradient(to bottom,var(--accent),rgba(79,124,255,.05))}
+.tl-step{padding-bottom:44px;position:relative}
+.tl-step:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-28px;top:5px;width:14px;height:14px;border-radius:50%;border:2px solid rgba(79,124,255,.2);background:var(--bg);transition:border-color .4s,background .4s,box-shadow .4s}
+.tl-step.vis .tl-dot{border-color:var(--accent);background:var(--accent);box-shadow:0 0 14px rgba(79,124,255,.5)}
+.tl-num{font-size:.68rem;font-weight:700;color:var(--accent2);letter-spacing:.14em;margin-bottom:7px;opacity:.7}
+.tl-t{font-size:1.1rem;font-weight:700;color:var(--t1);margin-bottom:7px}
+.tl-d{font-size:.875rem;color:var(--t2);line-height:1.65;max-width:520px}
+
+/* ═══ REVIEWS ═══ */
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.rv-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px 24px;display:flex;flex-direction:column;gap:14px;transition:border-color .3s}
+.rv-card:hover{border-color:rgba(79,124,255,.25)}
+.stars{display:flex;gap:3px}
+.star{color:#f59e0b;font-size:1rem}
+.rv-text{font-size:.9rem;color:var(--t2);line-height:1.6;font-style:italic}
+.rv-text::before{content:'"'}
+.rv-text::after{content:'"'}
+.rv-author{display:flex;align-items:center;gap:11px;margin-top:auto}
+.rv-ava{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#3a65e8);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;color:#fff;flex-shrink:0}
+.rv-name{font-size:.875rem;font-weight:700;color:var(--t1)}
+.rv-biz{font-size:.75rem;color:var(--t3)}
+
+/* ═══ PLANS ═══ */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:52px}
+.plan{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px 26px;display:flex;flex-direction:column;gap:0;position:relative;overflow:hidden;transition:border-color .3s}
+.plan.feat{border-color:rgba(79,124,255,.35);background:linear-gradient(145deg,var(--card2),var(--card))}
+.plan.feat::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent)}
+.plan-badge{display:inline-block;padding:4px 11px;background:rgba(79,124,255,.12);border:1px solid rgba(79,124,255,.25);border-radius:100px;font-size:.68rem;font-weight:700;color:var(--accent2);letter-spacing:.1em;text-transform:uppercase;margin-bottom:18px}
+.plan-name{font-size:1.3rem;font-weight:800;color:var(--t1);margin-bottom:5px}
+.plan-desc{font-size:.83rem;color:var(--t2);line-height:1.5;margin-bottom:22px}
+.plan-price{font-size:2.4rem;font-weight:800;color:var(--t1);line-height:1;letter-spacing:-.03em;margin-bottom:3px}
+.plan-price sup{font-size:.95rem;font-weight:700;vertical-align:super}
+.plan-period{font-size:.77rem;color:var(--t3);margin-bottom:24px}
+.plan-feats{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px;flex:1}
+.plan-feats li{display:flex;align-items:flex-start;gap:9px;font-size:.845rem;color:var(--t2);line-height:1.4}
+.plan-feats li::before{content:'✓';color:var(--accent);font-weight:800;flex-shrink:0;margin-top:1px}
+.plan-cta{display:block;padding:12px 20px;border:1px solid rgba(100,130,200,.2);border-radius:100px;text-align:center;color:var(--t1);font-weight:700;font-size:.845rem;text-decoration:none;cursor:auto;transition:background .2s,border-color .2s}
+.plan.feat .plan-cta{background:linear-gradient(135deg,var(--accent),#3a65e8);color:#fff;border-color:transparent;box-shadow:0 4px 16px rgba(79,124,255,.3)}
+.plan-cta:hover{background:rgba(79,124,255,.1);border-color:rgba(79,124,255,.3)}
+.plan.feat .plan-cta:hover{opacity:.88;background:linear-gradient(135deg,var(--accent),#3a65e8)}
+
+/* support cards */
+.support-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:52px}
+.sup-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px 24px;display:flex;flex-direction:column;gap:12px;transition:border-color .3s}
+.sup-card:hover{border-color:rgba(79,124,255,.25)}
+.sup-name{font-size:1.1rem;font-weight:700;color:var(--t1)}
+.sup-price{font-size:1.6rem;font-weight:800;color:var(--accent2);letter-spacing:-.02em}
+.sup-desc{font-size:.845rem;color:var(--t2);line-height:1.6}
+.sup-cta{display:inline-flex;align-items:center;gap:7px;font-size:.82rem;font-weight:700;color:var(--accent2);cursor:auto;margin-top:4px}
+
+/* FAQ */
+.faq{max-width:700px}
+.faq-item{border-bottom:1px solid var(--border)}
+.faq-q{width:100%;background:none;border:none;color:var(--t1);font-family:inherit;font-size:.95rem;font-weight:600;text-align:left;padding:19px 0;cursor:auto;display:flex;justify-content:space-between;align-items:center;gap:14px;line-height:1.4}
+.faq-arr{flex-shrink:0;width:22px;height:22px;border:1px solid var(--border2);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .3s,background .3s;color:var(--t2)}
+.faq-item.open .faq-arr{transform:rotate(180deg);background:rgba(79,124,255,.1);border-color:rgba(79,124,255,.3);color:var(--accent2)}
+.faq-arr svg{width:12px;height:12px}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s}
+.faq-item.open .faq-a{max-height:300px;padding-bottom:18px}
+.faq-a p{font-size:.9rem;color:var(--t2);line-height:1.65}
+
+/* ═══ BRIDGE ═══ */
+.bridge{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:38px}
+.brc{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:34px;display:flex;flex-direction:column;gap:16px;text-decoration:none;cursor:auto;transition:border-color .3s,transform .3s;position:relative;overflow:hidden}
+.brc::before{content:'';position:absolute;inset:0;border-radius:20px;background:radial-gradient(360px at var(--mx,50%) var(--my,50%),rgba(79,124,255,.07),transparent 70%);opacity:0;transition:opacity .4s;pointer-events:none}
+.brc:hover::before{opacity:1}
+.brc:hover{border-color:rgba(79,124,255,.25);transform:translateY(-2px)}
+.brc-eye{font-size:.7rem;font-weight:700;color:var(--accent2);letter-spacing:.15em;text-transform:uppercase}
+.brc-t{font-size:1.55rem;font-weight:800;color:var(--t1);line-height:1.2;letter-spacing:-.02em}
+.brc-d{font-size:.875rem;color:var(--t2);line-height:1.6}
+.brc-lnk{display:flex;align-items:center;gap:7px;font-size:.85rem;font-weight:700;color:var(--accent2);margin-top:auto}
+.brc-lnk svg{width:14px;height:14px}
+
+/* ═══ FORM ═══ */
+.qf{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:clamp(26px,4vw,48px);max-width:720px}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px}
+.ff{display:flex;flex-direction:column;gap:6px}
+.ff label{font-size:.77rem;font-weight:600;color:var(--t3);letter-spacing:.05em}
+.ff input,.ff textarea,.ff select{background:rgba(79,124,255,.04);border:1px solid rgba(100,130,200,.12);border-radius:10px;padding:12px 15px;color:var(--t1);font-family:inherit;font-size:.875rem;outline:none;transition:border-color .2s;cursor:auto;appearance:none;-webkit-appearance:none}
+.ff input::placeholder,.ff textarea::placeholder{color:rgba(255,255,255,.18)}
+.ff input:focus,.ff textarea:focus,.ff select:focus{border-color:rgba(79,124,255,.4);background:rgba(79,124,255,.06)}
+.ff textarea{min-height:95px;resize:vertical}
+.ff select option{background:#0a0d1a}
+.ff.full{grid-column:1/-1}
+.btn-sub{display:inline-flex;align-items:center;gap:9px;padding:14px 32px;background:linear-gradient(135deg,var(--accent),#3a65e8);color:#fff;border:none;border-radius:100px;font-size:.9375rem;font-weight:700;cursor:auto;transition:opacity .2s;margin-top:6px;box-shadow:0 4px 20px rgba(79,124,255,.3)}
+.btn-sub:hover{opacity:.88}
+.btn-sub svg{width:16px;height:16px}
+.urgency-bar{display:flex;align-items:center;gap:10px;padding:12px 18px;background:rgba(79,124,255,.06);border:1px solid rgba(79,124,255,.15);border-radius:12px;margin-bottom:22px;font-size:.82rem;color:var(--t2)}
+.urgency-bar strong{color:var(--accent2)}
+
+/* ═══ CONTACT PAGE ═══ */
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:48px}
+.ci{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:34px;display:flex;flex-direction:column;gap:24px}
+.ci-item{display:flex;gap:14px;align-items:flex-start}
+.ci-ico{width:40px;height:40px;background:rgba(79,124,255,.08);border:1px solid rgba(79,124,255,.18);border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.ci-ico svg{width:18px;height:18px;color:var(--accent2)}
+.ci-label{font-size:.7rem;font-weight:700;color:var(--t3);letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.ci-val{font-size:.95rem;font-weight:600;color:var(--t1)}
+.ci-val a{color:var(--t1);text-decoration:none;cursor:auto}
+.ci-val a:hover{color:var(--accent2)}
+.mlinks{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.ml{display:flex;align-items:center;gap:14px;padding:14px 18px;background:rgba(79,124,255,.05);border:1px solid var(--border);border-radius:14px;text-decoration:none;color:var(--t1);font-weight:700;font-size:.9rem;cursor:auto;transition:background .2s,border-color .2s}
+.ml:hover{background:rgba(79,124,255,.1);border-color:rgba(79,124,255,.25)}
+.ml svg{width:20px;height:20px;color:var(--accent2)}
+/* founder block */
+.founder-blk{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px;display:flex;gap:20px;align-items:flex-start;margin-bottom:16px}
+.founder-ava{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#3a65e8);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;color:#fff;flex-shrink:0}
+.founder-name{font-size:1.1rem;font-weight:800;color:var(--t1);margin-bottom:3px}
+.founder-role{font-size:.78rem;color:var(--accent2);font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.founder-bio{font-size:.875rem;color:var(--t2);line-height:1.6}
+
+/* ═══ PORTFOLIO ═══ */
+.pf-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:32px}
+.pf-btn{padding:8px 18px;border:1px solid var(--border);border-radius:100px;font-size:.8rem;font-weight:600;color:var(--t2);background:transparent;cursor:auto;transition:all .2s}
+.pf-btn.active,.pf-btn:hover{color:var(--t1);border-color:rgba(79,124,255,.3);background:rgba(79,124,255,.08)}
+.pf-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+
+/* ═══ FOOTER ═══ */
+footer{border-top:1px solid var(--border);padding:clamp(40px,6vw,72px) clamp(16px,6vw,80px) 36px;position:relative;overflow:hidden}
+.ft-bg{position:absolute;bottom:-.15em;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(4rem,10vw,13rem);font-weight:800;color:rgba(79,124,255,.03);pointer-events:none;letter-spacing:-.02em;line-height:1;user-select:none}
+.ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;margin-bottom:48px;position:relative;z-index:1}
+.ft-logo-wrap{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.ft-logo-icon{width:30px;height:30px;background:linear-gradient(135deg,var(--accent),#3a65e8);border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.75rem;color:#fff}
+.ft-brand-n{font-size:1rem;font-weight:800;letter-spacing:.08em;color:var(--t1)}
+.ft-brand-d{font-size:.845rem;color:var(--t2);line-height:1.6;max-width:230px;margin-bottom:16px}
+.ft-contact-mini{display:flex;flex-direction:column;gap:7px}
+.ft-contact-mini a{font-size:.82rem;color:var(--t3);text-decoration:none;cursor:auto;display:flex;align-items:center;gap:7px}
+.ft-contact-mini a:hover{color:var(--accent2)}
+.ft-col-t{font-size:.7rem;font-weight:700;color:var(--accent2);letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:11px}
+.ft-links a{color:var(--t2);text-decoration:none;font-size:.875rem;cursor:auto;transition:color .2s}
+.ft-links a:hover{color:var(--t1)}
+.ft-bot{display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid rgba(255,255,255,.04);position:relative;z-index:1}
+.ft-copy{font-size:.75rem;color:var(--t3)}
+.ft-creds{font-size:.75rem;color:var(--t3);display:flex;align-items:center;gap:5px}
+
+/* ═══ MODAL ═══ */
+#mol{position:fixed;inset:0;background:rgba(0,0,0,.88);backdrop-filter:blur(10px);z-index:5000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:opacity .3s}
+#mol.open{opacity:1;pointer-events:all}
+#mb{background:#0b0e1a;border:1px solid rgba(79,124,255,.2);border-radius:22px;padding:clamp(26px,4vw,44px);max-width:500px;width:100%;transform:translateY(16px);transition:transform .3s;position:relative;max-height:90vh;overflow-y:auto}
+#mol.open #mb{transform:translateY(0)}
+.mt{font-size:1.6rem;font-weight:800;color:var(--t1);margin-bottom:5px;letter-spacing:-.02em}
+.ms{font-size:.85rem;color:var(--t2);line-height:1.6;margin-bottom:22px}
+.mcl{position:absolute;top:16px;right:16px;width:33px;height:33px;border-radius:50%;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;cursor:auto;color:var(--t2)}
+.mcl:hover{background:rgba(79,124,255,.1);border-color:rgba(79,124,255,.3);color:var(--accent2)}
+.mcl svg{width:14px;height:14px}
+.calc-r{background:rgba(79,124,255,.07);border:1px solid rgba(79,124,255,.18);border-radius:12px;padding:18px 22px;margin:14px 0}
+.cr-label{font-size:.7rem;font-weight:700;color:var(--accent2);letter-spacing:.12em;text-transform:uppercase;margin-bottom:3px}
+.cr-price{font-size:2.1rem;font-weight:800;color:var(--t1);letter-spacing:-.03em}
+.cr-note{font-size:.78rem;color:var(--t2);margin-top:4px}
+
+/* ═══ REVEAL ═══ */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rvl{opacity:0;transform:translateX(-24px);transition:opacity .6s ease,transform .6s ease}
+.rvr{opacity:0;transform:translateX(24px);transition:opacity .6s ease,transform .6s ease}
+.rv.in,.rvl.in,.rvr.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv,.rvl,.rvr{opacity:1!important;transform:none!important;transition:none!important}.mq-t{animation:none}}
+
+/* ═══ RESPONSIVE ═══ */
+@media(max-width:1100px){
+  .bento{grid-template-columns:1fr 1fr}
+  .plans{grid-template-columns:1fr 1fr}
+  .cases-grid{grid-template-columns:1fr 1fr}
+  .reviews-grid{grid-template-columns:1fr 1fr}
+  .pf-grid{grid-template-columns:1fr 1fr}
+  .bridge{grid-template-columns:1fr}
+  .ft-top{grid-template-columns:1fr 1fr;gap:30px}
+  .support-grid{grid-template-columns:1fr}
+  .cg{grid-template-columns:1fr}
+}
+@media(max-width:768px){
+  #nav-links,#nav-btn{display:none}
+  #hbg{display:flex}
+  .bento{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr}
+  .cases-grid{grid-template-columns:1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .pf-grid{grid-template-columns:1fr}
+  .fr{grid-template-columns:1fr}
+  .ft-top{grid-template-columns:1fr;gap:26px}
+  .ft-bot{flex-direction:column;gap:9px;text-align:center}
+  .bridge{grid-template-columns:1fr}
+  #hero{align-items:flex-start;padding-top:100px}
+  #globe-c{opacity:.3;width:100vw;height:100vw;right:50%;transform:translate(50%,-55%);top:14%}
+  .hbtns{flex-direction:column;align-items:flex-start}
+  .stats{gap:20px}
+  .founder-blk{flex-direction:column;gap:14px}
+}
+
+/* ═══ V2 ADDITIONS ═══ */
+#cr,#cd{display:none!important}
+a,button,.case-card,.sup-cta,.faq-q,.plan-cta{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);max-width:min(92vw,460px);padding:14px 20px;background:#0d1120;border:1px solid rgba(79,124,255,.4);border-radius:14px;color:var(--t1);font-size:.9rem;line-height:1.5;box-shadow:0 12px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s;z-index:100000}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+.case-preview .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;z-index:2;transition:transform .6s}
+.case-card:hover .shot{transform:scale(1.05)}
+.case-preview .site-label{z-index:3}
+.founder-ava{position:relative;overflow:hidden}
+.founder-ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sticky-tg{display:none}
+@media(max-width:768px){
+  .sticky-tg{display:flex;position:fixed;left:16px;right:16px;bottom:16px;z-index:900;justify-content:center;align-items:center;gap:8px;padding:14px;background:linear-gradient(135deg,var(--accent),#3a65e8);color:#fff;border-radius:100px;font-weight:700;text-decoration:none;box-shadow:0 8px 28px rgba(79,124,255,.45)}
+  body{padding-bottom:84px}#toast{bottom:90px}
+}
+</style>
+</head>
+<body>
+
+<a class="sticky-tg" href="https://t.me/Dmitropahay" target="_blank" rel="noopener">✈ Написати в Telegram</a>
+<div id="toast" role="status" aria-live="polite"></div>
+<!-- PRELOADER -->
+<div id="pl">
+  <div id="pl-logo">WORLD IS YOUR IT<span>Світ — твоє IT</span></div>
+  <div id="pl-track"><div id="pl-fill"></div></div>
+  <div id="pl-pct">0%</div>
+</div>
+
+<!-- CURSOR -->
+<div id="cr"></div>
+<div id="cd"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" id="nav-logo" onclick="goPage('home');return false">
+    <div id="nav-logo-icon">WI</div>
+    WORLD IS YOUR IT
+  </a>
+  <ul id="nav-links">
+    <li><a href="#" class="nav-a active" data-page="home" onclick="goPage('home');return false">Головна</a></li>
+    <li><a href="#" class="nav-a" data-page="services" onclick="goPage('services');return false">Послуги</a></li>
+    <li><a href="#" class="nav-a" data-page="cases" onclick="goPage('cases');return false">Кейси</a></li>
+    <li><a href="#" class="nav-a" data-page="contact" onclick="goPage('contact');return false">Контакти</a></li>
+  </ul>
+  <a href="#" id="nav-btn" class="mag" onclick="goPage('contact');return false">Запустити проєкт →</a>
+  <button id="hbg" onclick="toggleMob()" aria-label="Меню">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div id="mmenu">
+  <a href="#" onclick="goPage('home');toggleMob();return false">Головна</a>
+  <a href="#" onclick="goPage('services');toggleMob();return false">Послуги</a>
+  <a href="#" onclick="goPage('cases');toggleMob();return false">Кейси</a>
+  <a href="#" onclick="goPage('contact');toggleMob();return false">Контакти</a>
+  <a href="#" class="mm-cta" onclick="goPage('contact');toggleMob();return false">Запустити проєкт →</a>
+</div>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div class="page active" id="page-home">
+
+<section id="hero">
+  <canvas id="globe-c"></canvas>
+  <div id="hi">
+    <div class="badge"><div class="bdot"></div>WEB STUDIO LVIV • По всій Україні онлайн</div>
+    <h1>Сайти, що <em>продають</em> —<br>швидко, під ключ<br>та без переплат</h1>
+    <p class="hp">Запускаємо сайти від 3 днів. Реальні кейси — реальні клієнти. Без зайвих посередників, із чесною ціною та результатом з першого тижня.</p>
+    <div class="hbtns">
+      <button class="btn-p mag" onclick="openModal()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        Розрахувати вартість
+      </button>
+      <a href="https://t.me/Dmitropahay" target="_blank" class="btn-s">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10.5l6.5 2 2 6.5L21 3z"/></svg>
+        Написати в Telegram
+      </a>
+    </div>
+    <div class="stats">
+      <div><div class="sn">10+</div><div class="sl">власних проєктів</div></div>
+      <div><div class="sn">від 3 днів</div><div class="sl">термін запуску</div></div>
+      <div><div class="sn">від $150</div><div class="sl">вхідна вартість</div></div>
+    </div>
+    <div class="trust-row">
+      <div class="tbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Реальні кейси на сайті</div>
+      <div class="tbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>Запуск від 3 днів</div>
+      <div class="tbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>Чесна фіксована ціна</div>
+      <div class="tbadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Відповідь до 1 год</div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="mq" id="mq-wrap"><div class="mq-t" id="mq-t"></div></div>
+
+<!-- WHY US -->
+<section class="sec">
+  <div class="ey">Переваги</div>
+  <h2 class="st rv">Чому нас обирають<br>замість фрілансерів?</h2>
+  <p class="ss rv">Справжні кейси. Швидкість. Без посередників — спілкуєтеся напряму з розробником, який робить ваш сайт.</p>
+  <div class="bento">
+    <div class="bc rv" data-delay="0">
+      <div class="bc-num">01</div>
+      <div class="bc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+      <div class="bc-t">Запуск від 3 днів</div>
+      <div class="bc-d">Не розтягуємо на місяці — чітко рухаємося по задачах. Лендінг готовий за 3–5 днів. Поки конкуренти чекають, ваш сайт вже працює.</div>
+    </div>
+    <div class="bc rv" data-delay="80">
+      <div class="bc-num">02</div>
+      <div class="bc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+      <div class="bc-t">Чесна ціна — без сюрпризів</div>
+      <div class="bc-d">Від $150 до $500+. Ціна фіксується до старту — жодних прихованих доплат по дорозі. Комфортний старт і швидка окупність.</div>
+    </div>
+    <div class="bc rv" data-delay="160">
+      <div class="bc-num">03</div>
+      <div class="bc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+      <div class="bc-t">Напряму з розробником</div>
+      <div class="bc-d">Жодних менеджерів і перекладачів. Ви спілкуєтесь з Дмитром, який безпосередньо розробляє ваш сайт — швидко, зрозуміло, без зіпсованого телефону.</div>
+    </div>
+    <div class="bc rv" data-delay="0">
+      <div class="bc-num">04</div>
+      <div class="bc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+      <div class="bc-t">Адаптація + SEO у кожному пакеті</div>
+      <div class="bc-d">Кожен сайт коректно виглядає на телефоні, планшеті і комп'ютері. Базове SEO — у кожному пакеті, щоб вас знаходили в Google.</div>
+    </div>
+    <div class="bc rv" data-delay="80">
+      <div class="bc-num">05</div>
+      <div class="bc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+      <div class="bc-t">Реальні кейси — не шаблони</div>
+      <div class="bc-d">proshpalery.com.ua, carlux.com.ua, esteticderm.lviv.ua — живі сайти які можна відкрити і перевірити. Не "концепти", не "демо".</div>
+    </div>
+    <div class="bc rv" data-delay="160">
+      <div class="bc-num">06</div>
+      <div class="bc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+      <div class="bc-t">Telegram-бот для заявок</div>
+      <div class="bc-d">Підключаємо Telegram-бот: коли клієнт заповнює форму на сайті — ви миттєво отримуєте заявку в месенджер. Жодна заявка не загубиться.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec" style="padding-top:0">
+  <div class="tl">
+    <div class="ey">Процес</div>
+    <h2 class="st rv">Від першого «привіт»<br>до готового сайту</h2>
+    <p class="ss rv">Без складних ТЗ і бюрократії. Просто напишіть — далі розберемося разом.</p>
+    <div class="tl-steps">
+      <div class="tl-step rv"><div class="tl-dot"></div><div class="tl-num">01</div><div class="tl-t">Заявка або повідомлення</div><div class="tl-d">Ви коротко описуєте бізнес, ціль і побажання — без технічного завдання. Відповідаємо протягом години, уточнюємо деталі та називаємо строки і ціну.</div></div>
+      <div class="tl-step rv"><div class="tl-dot"></div><div class="tl-num">02</div><div class="tl-t">Структура і дизайн</div><div class="tl-d">Продумуємо логіку сторінок і візуальну подачу — щоб відвідувач відразу розумів вашу вигоду і хотів залишити заявку або зателефонувати.</div></div>
+      <div class="tl-step rv"><div class="tl-dot"></div><div class="tl-num">03</div><div class="tl-t">Розробка та SEO</div><div class="tl-d">Збираємо адаптивний сайт. Одночасно прописуємо базове SEO — мета-теги, швидкість, структуру — щоб Google помічав вас від першого дня.</div></div>
+      <div class="tl-step rv"><div class="tl-dot"></div><div class="tl-num">04</div><div class="tl-t">Запуск і передача</div><div class="tl-d">Перевіряємо на всіх пристроях, підключаємо Telegram-бот для заявок і Google Analytics. Передаємо готовий до роботи сайт — і він починає приносити клієнтів.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CASES PREVIEW -->
+<section class="sec" style="padding-top:0">
+  <div class="ey">Реальні кейси</div>
+  <h2 class="st rv">Роботи, що можна<br>відкрити і перевірити</h2>
+  <p class="ss rv">Три живі сайти — не макети і не "концепти". Відкривайте, дивіться, переконуйтесь.</p>
+  <div class="cases-grid" id="cases-home"></div>
+  <div style="margin-top:28px">
+    <a href="#" class="btn-s" onclick="goPage('cases');return false" style="display:inline-flex">
+      Переглянути всі кейси →
+    </a>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec" style="padding-top:0">
+  <div class="ey">Відгуки</div>
+  <h2 class="st rv">Що кажуть клієнти</h2>
+  <p class="ss rv">Реальні відгуки від реальних замовників — не придумані тексти.</p>
+  <div class="reviews-grid">
+    <div class="rv-card rv">
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="rv-text">Зробили лендінг для магазину шпалер за 5 днів. Дмитро сам допоміг з доменом і хостингом — нічого не треба було розуміти самому. Сайт вже є і виглядає на рівні.</div>
+      <div class="rv-author"><div class="rv-ava">P</div><div><div class="rv-name">ProShpalery</div><div class="rv-biz">proshpalery.com.ua</div></div></div>
+    </div>
+    <div class="rv-card rv" data-delay="80">
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="rv-text">Переробив наш старий сайт — став сучасним, швидким. Підключив Telegram-бот і Analytics. Тепер бачимо звідки приходять клієнти і не втрачаємо жодної заявки.</div>
+      <div class="rv-author"><div class="rv-ava">C</div><div><div class="rv-name">CarLux Detailing</div><div class="rv-biz">carlux.com.ua</div></div></div>
+    </div>
+    <div class="rv-card rv" data-delay="160">
+      <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+      <div class="rv-text">Був старий сайт на WordPress — повільний і застарілий. Дмитро перенес на новий без втрати позицій у Google, підняв нас вище в пошуку. Дуже задоволені.</div>
+      <div class="rv-author"><div class="rv-ava">E</div><div><div class="rv-name">EsteticDerm</div><div class="rv-biz">esteticderm.lviv.ua</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BRIDGE -->
+<section class="sec" style="padding-top:0">
+  <div class="ey">Більше</div>
+  <h2 class="st rv">Дізнайтеся детальніше</h2>
+  <div class="bridge">
+    <a href="#" class="brc rvl" onclick="goPage('services');return false">
+      <div class="brc-eye">Послуги та тарифи</div>
+      <div class="brc-t">Три пакети — від $150 до $500+</div>
+      <div class="brc-d">Лендінг, сайт-візитка, інтернет-магазин. Інтерактивний калькулятор вартості та відповіді на популярні питання.</div>
+      <div class="brc-lnk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>Переглянути послуги</div>
+    </a>
+    <a href="#" class="brc rvr" onclick="goPage('contact');return false">
+      <div class="brc-eye">Запустити проєкт</div>
+      <div class="brc-t">Заповніть бриф — відповімо за годину</div>
+      <div class="brc-d">Без складного ТЗ. Просто розкажіть про бізнес і ціль — а ми запропонуємо рішення і ціну.</div>
+      <div class="brc-lnk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>Написати нам</div>
+    </a>
+  </div>
+</section>
+
+<!-- QUICK FORM -->
+<section class="sec" style="padding-top:0">
+  <div class="ey">Старт</div>
+  <h2 class="st rv">Залиште заявку прямо зараз</h2>
+  <p class="ss rv">Відповідаємо протягом 1 години. Без складних ТЗ — просто опишіть свій бізнес.</p>
+  <div class="qf rv">
+    <div class="urgency-bar">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Відповідаємо в <strong>Telegram @Dmitropahay</strong> протягом 1 години — навіть у вихідні
+    </div>
+    <div class="fr">
+      <div class="ff"><label>Ваше ім'я</label><input type="text" id="h-name" placeholder="Олена"></div>
+      <div class="ff"><label>Telegram або Instagram</label><input type="text" id="h-ct" placeholder="@username"></div>
+    </div>
+    <div class="fr">
+      <div class="ff"><label>Ніша / бізнес</label><input type="text" id="h-niche" placeholder="Студія манікюру, Юрист, Доставка…"></div>
+      <div class="ff"><label>Бюджет</label>
+        <select id="h-bud"><option value="">Оберіть</option><option>Економ — до $200</option><option>Стандарт — $300–500</option><option>Преміум — $500+</option><option>Поки не визначився</option></select></div>
+    </div>
+    <div class="fr"><div class="ff full"><label>Ціль сайту</label><textarea id="h-goal" placeholder="Хочу сайт, щоб люди залишали заявки на консультацію / телефонували / купували онлайн…"></textarea></div></div>
+    <button class="btn-sub mag" onclick="submitQ(this)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      Відправити заявку
+    </button>
+    <p style="font-size:.72rem;color:var(--t3);margin-top:13px;line-height:1.5">Відправляючи заявку, ви погоджуєтесь на обробку персональних даних. Ми не розсилаємо спам.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-bg">WORLD IS YOUR IT</div>
+  <div class="ft-top">
+    <div>
+      <div class="ft-logo-wrap"><div class="ft-logo-icon">WI</div><div class="ft-brand-n">WORLD IS YOUR IT</div></div>
+      <div class="ft-brand-d">Веб-студія з Львова. Запускаємо сайти під ключ — швидко, доступно і з результатом по всій Україні.</div>
+      <div class="ft-contact-mini">
+        <a href="https://t.me/Dmitropahay" target="_blank">📱 Telegram: @Dmitropahay</a>
+        <a href="https://instagram.com/worldisyourit" target="_blank">📸 Instagram: @worldisyourit</a>
+        <a href="mailto:pahajdmitro@gmail.com">✉️ pahajdmitro@gmail.com</a>
+      </div>
+    </div>
+    <div>
+      <div class="ft-col-t">Навігація</div>
+      <ul class="ft-links">
+        <li><a href="#" onclick="goPage('home');return false">Головна</a></li>
+        <li><a href="#" onclick="goPage('services');return false">Послуги</a></li>
+        <li><a href="#" onclick="goPage('cases');return false">Кейси</a></li>
+        <li><a href="#" onclick="goPage('contact');return false">Контакти</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="ft-col-t">Контакти</div>
+      <ul class="ft-links">
+        <li><a href="https://t.me/Dmitropahay" target="_blank">Telegram @Dmitropahay</a></li>
+        <li><a href="https://instagram.com/worldisyourit" target="_blank">Instagram @worldisyourit</a></li>
+        <li><a href="tel:+380965494301">+38 096 549 43 01</a></li>
+        <li><a href="mailto:pahajdmitro@gmail.com">pahajdmitro@gmail.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <div class="ft-copy">© 2026 WORLD IS YOUR IT · Дмитро Пахай · Львів</div>
+    <div class="ft-creds">Розроблено · <strong style="color:var(--accent2)">WORLD IS YOUR IT</strong></div>
+  </div>
+</footer>
+</div>
+
+<!-- ═══════════ SERVICES ═══════════ -->
+<div class="page" id="page-services">
+<div style="height:66px"></div>
+<section class="sec">
+  <div class="ey">Тарифи</div>
+  <h2 class="st rv">Три пакети —<br>оберіть свій формат</h2>
+  <p class="ss rv">Чіткі ціни, зрозумілий склад, жодних прихованих доплат.</p>
+  <div class="plans">
+    <div class="plan rv">
+      <div class="plan-name">Економ</div>
+      <div class="plan-desc">Ідеально для старту — мінімальний ризик, максимальний результат за мінімальну ціну</div>
+      <div class="plan-price">від <sup>$</sup>150</div>
+      <div class="plan-period">Лендінг · 1 сторінка · від 3 днів</div>
+      <ul class="plan-feats">
+        <li>Односторінковий сайт (лендінг)</li>
+        <li>Адаптація під телефони та планшети</li>
+        <li>Базове SEO (мета-теги, заголовки)</li>
+        <li>Форма заявки / дзвінка</li>
+        <li>Допомога з хостингом та доменом</li>
+      </ul>
+      <a href="#" class="plan-cta" onclick="goPage('contact');return false">Замовити</a>
+    </div>
+    <div class="plan feat rv" data-delay="80">
+      <div class="plan-badge">Найпопулярніший</div>
+      <div class="plan-name">Стандарт</div>
+      <div class="plan-desc">Повноцінний сайт-візитка або мульти-лендінг для серйозної онлайн-присутності</div>
+      <div class="plan-price">від <sup>$</sup>300</div>
+      <div class="plan-period">Багатосторінковий сайт · від 5 днів</div>
+      <ul class="plan-feats">
+        <li>Багатосторінковий сайт (3–10 сторінок)</li>
+        <li>Базове SEO на всі сторінки</li>
+        <li>Telegram-бот для заявок</li>
+        <li>Google Analytics + Search Console</li>
+        <li>Адаптація + оптимізація швидкості</li>
+        <li>Допомога з хостингом та доменом</li>
+      </ul>
+      <a href="#" class="plan-cta" onclick="goPage('contact');return false">Замовити</a>
+    </div>
+    <div class="plan rv" data-delay="160">
+      <div class="plan-name">Преміум</div>
+      <div class="plan-desc">Сайт-візитка або інтернет-магазин для бізнесу, що масштабується</div>
+      <div class="plan-price">від <sup>$</sup>500</div>
+      <div class="plan-period">Магазин / корп. сайт · від 10 днів</div>
+      <ul class="plan-feats">
+        <li>Все з пакету «Стандарт»</li>
+        <li>Інтернет-магазин або корп. сайт</li>
+        <li>Розширене SEO по всіх сторінках</li>
+        <li>Підтримка 1 місяць включно</li>
+        <li>Онлайн-оплата (за потреби)</li>
+        <li>Пріоритетна підтримка</li>
+      </ul>
+      <a href="#" class="plan-cta" onclick="goPage('contact');return false">Замовити</a>
+    </div>
+  </div>
+
+  <!-- SUPPORT -->
+  <div class="ey" style="margin-top:0">Підтримка</div>
+  <h2 class="st rv">Щомісячне обслуговування</h2>
+  <p class="ss rv">Щоб сайт завжди працював, швидко завантажувався і приносив заявки — підключіть підтримку.</p>
+  <div class="support-grid rv">
+    <div class="sup-card">
+      <div class="sup-name">Базова підтримка</div>
+      <div class="sup-price">від $30/міс</div>
+      <div class="sup-desc">Технічна підтримка та моніторинг роботи сайту, дрібні правки (до 3 год/міс), оновлення контенту за запитом. Ідеально для лендінгів та сайтів-візиток.</div>
+      <div class="sup-cta" onclick="goPage('contact')">Підключити →</div>
+    </div>
+    <div class="sup-card">
+      <div class="sup-name">Просунута підтримка</div>
+      <div class="sup-price">від $80/міс</div>
+      <div class="sup-desc">Технічна підтримка, до 10 год правок і доопрацювань, SEO-моніторинг позицій, щомісячний звіт по трафіку. Для активних бізнесів що ростуть.</div>
+      <div class="sup-cta" onclick="goPage('contact')">Підключити →</div>
+    </div>
+    <div class="sup-card">
+      <div class="sup-name">Індивідуально</div>
+      <div class="sup-price">Розрахуємо</div>
+      <div class="sup-desc">Для великих проєктів, інтернет-магазинів або специфічних потреб — обговоримо обсяг і назвемо ціну під ваш конкретний сайт.</div>
+      <div class="sup-cta" onclick="goPage('contact')">Обговорити →</div>
+    </div>
+    <div class="sup-card">
+      <div class="sup-name">Разове доопрацювання</div>
+      <div class="sup-price">від $20</div>
+      <div class="sup-desc">Не хочете підписки? Платите лише за конкретну задачу: нова сторінка, зміна дизайну, додавання блоку або інтеграція.</div>
+      <div class="sup-cta" onclick="goPage('contact')">Замовити →</div>
+    </div>
+  </div>
+
+  <!-- CALC -->
+  <div class="ey">Калькулятор</div>
+  <h2 class="st rv">Розрахуйте вартість</h2>
+  <p class="ss rv">Оберіть параметри — і отримайте орієнтовну ціну миттєво.</p>
+  <div class="qf rv" style="max-width:600px">
+    <div class="ff" style="margin-bottom:13px"><label>Тип сайту</label>
+      <select id="c-type" oninput="calcIt()">
+        <option value="150">Лендінг (1 сторінка)</option>
+        <option value="300">Багатосторінковий сайт (3–10 стор.)</option>
+        <option value="500">Інтернет-магазин</option>
+        <option value="400">Корпоративний сайт</option>
+      </select></div>
+    <div class="ff" style="margin-bottom:13px"><label>Терміновість</label>
+      <select id="c-urg" oninput="calcIt()">
+        <option value="0">Звичайний (від 5 днів)</option>
+        <option value="30">Терміново (3–5 днів) +$30</option>
+        <option value="60">Дуже терміново (1–2 дні) +$60</option>
+      </select></div>
+    <div class="ff" style="margin-bottom:13px"><label>Додатково</label>
+      <select id="c-add" oninput="calcIt()">
+        <option value="0">Нічого зайвого</option>
+        <option value="30">Telegram-бот для заявок +$30</option>
+        <option value="60">Онлайн-оплата +$60</option>
+        <option value="40">Мультимовність (укр/eng) +$40</option>
+        <option value="80">Просунуте SEO +$80</option>
+      </select></div>
+    <div class="calc-r">
+      <div class="cr-label">Орієнтовна вартість</div>
+      <div class="cr-price" id="c-price">від $150</div>
+      <div class="cr-note">Точна ціна — після 10-хвилинного бриф-дзвінка. Безкоштовно.</div>
+    </div>
+    <button class="btn-sub mag" style="margin-top:14px" onclick="goPage('contact')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+      Замовити за цією ціною
+    </button>
+  </div>
+
+  <!-- FAQ -->
+  <div class="ey" style="margin-top:52px">FAQ</div>
+  <h2 class="st rv">Часті питання</h2>
+  <div class="faq rv" id="faq-list"></div>
+</section>
+<footer>
+  <div class="ft-bg">WORLD IS YOUR IT</div>
+  <div class="ft-top">
+    <div><div class="ft-logo-wrap"><div class="ft-logo-icon">WI</div><div class="ft-brand-n">WORLD IS YOUR IT</div></div><div class="ft-brand-d">Веб-студія з Львова. Сайти під ключ по всій Україні.</div></div>
+    <div><div class="ft-col-t">Навігація</div><ul class="ft-links"><li><a href="#" onclick="goPage('home');return false">Головна</a></li><li><a href="#" onclick="goPage('services');return false">Послуги</a></li><li><a href="#" onclick="goPage('cases');return false">Кейси</a></li><li><a href="#" onclick="goPage('contact');return false">Контакти</a></li></ul></div>
+    <div><div class="ft-col-t">Контакти</div><ul class="ft-links"><li><a href="https://t.me/Dmitropahay" target="_blank">@Dmitropahay</a></li><li><a href="https://instagram.com/worldisyourit" target="_blank">@worldisyourit</a></li><li><a href="tel:+380965494301">+380965494301</a></li></ul></div>
+  </div>
+  <div class="ft-bot"><div class="ft-copy">© 2026 WORLD IS YOUR IT · Дмитро Пахай</div><div class="ft-creds">Львів · Вся Україна</div></div>
+</footer>
+</div>
+
+<!-- ═══════════ CASES ═══════════ -->
+<div class="page" id="page-cases">
+<div style="height:66px"></div>
+<section class="sec">
+  <div class="ey">Портфоліо</div>
+  <h2 class="st rv">Реальні кейси —<br>відкрийте і перевірте</h2>
+  <p class="ss rv">Три живих сайти які можна відкрити прямо зараз. Не "концепти", не "демо".</p>
+  <div class="cases-grid" id="cases-full" style="margin-bottom:0"></div>
+</section>
+<footer>
+  <div class="ft-bg">WORLD IS YOUR IT</div>
+  <div class="ft-top">
+    <div><div class="ft-logo-wrap"><div class="ft-logo-icon">WI</div><div class="ft-brand-n">WORLD IS YOUR IT</div></div><div class="ft-brand-d">Веб-студія з Львова. Сайти під ключ по всій Україні.</div></div>
+    <div><div class="ft-col-t">Навігація</div><ul class="ft-links"><li><a href="#" onclick="goPage('home');return false">Головна</a></li><li><a href="#" onclick="goPage('services');return false">Послуги</a></li><li><a href="#" onclick="goPage('cases');return false">Кейси</a></li><li><a href="#" onclick="goPage('contact');return false">Контакти</a></li></ul></div>
+    <div><div class="ft-col-t">Контакти</div><ul class="ft-links"><li><a href="https://t.me/Dmitropahay" target="_blank">@Dmitropahay</a></li><li><a href="https://instagram.com/worldisyourit" target="_blank">@worldisyourit</a></li><li><a href="tel:+380965494301">+380965494301</a></li></ul></div>
+  </div>
+  <div class="ft-bot"><div class="ft-copy">© 2026 WORLD IS YOUR IT · Дмитро Пахай</div><div class="ft-creds">Львів · Вся Україна</div></div>
+</footer>
+</div>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<div class="page" id="page-contact">
+<div style="height:66px"></div>
+<section class="sec">
+  <div class="ey">Контакти</div>
+  <h2 class="st rv">Запустіть проєкт<br>прямо сьогодні</h2>
+  <p class="ss rv">Заповніть бриф або напишіть напряму в Telegram — відповімо протягом години.</p>
+
+  <!-- FOUNDER -->
+  <div class="founder-blk rv">
+    <div class="founder-ava"><span>Д</span><img src="assets/dmytro.webp" alt="Дмитро Пахай — засновник WORLD IS YOUR IT" onerror="this.remove()"></div>
+    <div>
+      <div class="founder-name">Дмитро Пахай</div>
+      <div class="founder-role">Засновник · Full-stack розробник</div>
+      <div class="founder-bio">18 років. Займаюся веб-розробкою понад рік. За цей час запустив 10+ проєктів — від простих лендінгів до корпоративних сайтів. Не "агентство з менеджерами" — ви спілкуєтесь напряму зі мною, і я особисто роблю ваш сайт. Базуюсь у Львові, але працюю з клієнтами по всій Україні онлайн.</div>
+    </div>
+  </div>
+
+  <div class="cg rv">
+    <!-- BRIEF FORM -->
+    <div class="qf" style="border-radius:20px">
+      <h3 style="font-size:1.2rem;font-weight:800;color:var(--t1);margin-bottom:5px;letter-spacing:-.02em">Бриф-конструктор</h3>
+      <p style="font-size:.845rem;color:var(--t2);margin-bottom:20px;line-height:1.55">Без складного ТЗ — просто розкажіть про бізнес і я запропоную рішення.</p>
+      <div class="urgency-bar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Відповідаємо в <strong>Telegram @Dmitropahay</strong> протягом 1 год
+      </div>
+      <div class="fr">
+        <div class="ff"><label>Ваше ім'я</label><input type="text" id="c-name" placeholder="Олена"></div>
+        <div class="ff"><label>Telegram / Instagram</label><input type="text" id="c-ct" placeholder="@username"></div>
+      </div>
+      <div class="fr">
+        <div class="ff"><label>Ніша / бізнес</label><input type="text" id="c-niche" placeholder="Студія манікюру, Юрист…"></div>
+        <div class="ff"><label>Тип сайту</label>
+          <select id="c-st"><option value="">Оберіть</option><option>Лендінг (1 стор.)</option><option>Багатосторінковий сайт</option><option>Інтернет-магазин</option><option>Корпоративний сайт</option><option>Переробка існуючого сайту</option></select></div>
+      </div>
+      <div class="fr">
+        <div class="ff"><label>Бюджет</label>
+          <select id="c-bud"><option value="">Оберіть</option><option>Економ — до $200</option><option>Стандарт — $300–500</option><option>Преміум — $500+</option><option>Поки не визначився</option></select></div>
+        <div class="ff"><label>Строк запуску</label>
+          <select id="c-dl"><option value="">Оберіть</option><option>Якнайшвидше (1–3 дні)</option><option>7–14 днів</option><option>Є час (14+ днів)</option></select></div>
+      </div>
+      <div class="fr"><div class="ff full"><label>Опис проєкту і побажання</label><textarea id="c-desc" placeholder="Розкажіть про бізнес, цілі сайту, конкурентів, особливі побажання — і я запропоную найкраще рішення для вас."></textarea></div></div>
+      <button class="btn-sub mag" onclick="submitContact(this)">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+        Відправити бриф
+      </button>
+    </div>
+
+    <!-- CONTACTS -->
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <div class="ci">
+        <div class="ci-item">
+          <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10.5l6.5 2 2 6.5L21 3z"/></svg></div>
+          <div><div class="ci-label">Telegram</div><div class="ci-val"><a href="https://t.me/Dmitropahay" target="_blank">@Dmitropahay</a></div></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+          <div><div class="ci-label">Instagram</div><div class="ci-val"><a href="https://instagram.com/worldisyourit" target="_blank">@worldisyourit</a></div></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.63 3.42 2 2 0 0 1 3.6 1.26h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.1a16 16 0 0 0 6 6l.91-.91a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 21.73 16.92z"/></svg></div>
+          <div><div class="ci-label">Телефон</div><div class="ci-val"><a href="tel:+380965494301">+38 096 549 43 01</a></div></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div><div class="ci-label">Email</div><div class="ci-val"><a href="mailto:pahajdmitro@gmail.com">pahajdmitro@gmail.com</a></div></div>
+        </div>
+        <div class="ci-item">
+          <div class="ci-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+          <div><div class="ci-label">Час відповіді</div><div class="ci-val">до 1 години (навіть у вихідні)</div></div>
+        </div>
+      </div>
+      <div class="ci" style="gap:12px">
+        <p style="font-size:.72rem;font-weight:700;color:var(--t3);letter-spacing:.12em;text-transform:uppercase">Написати напряму</p>
+        <div class="mlinks">
+          <a href="https://t.me/Dmitropahay" target="_blank" class="ml">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3L3 10.5l6.5 2 2 6.5L21 3z"/></svg>
+            Telegram @Dmitropahay
+          </a>
+          <a href="https://instagram.com/worldisyourit" target="_blank" class="ml">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            Instagram @worldisyourit
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="ft-bg">WORLD IS YOUR IT</div>
+  <div class="ft-top">
+    <div><div class="ft-logo-wrap"><div class="ft-logo-icon">WI</div><div class="ft-brand-n">WORLD IS YOUR IT</div></div><div class="ft-brand-d">Веб-студія з Львова. Сайти під ключ по всій Україні.</div></div>
+    <div><div class="ft-col-t">Навігація</div><ul class="ft-links"><li><a href="#" onclick="goPage('home');return false">Головна</a></li><li><a href="#" onclick="goPage('services');return false">Послуги</a></li><li><a href="#" onclick="goPage('cases');return false">Кейси</a></li><li><a href="#" onclick="goPage('contact');return false">Контакти</a></li></ul></div>
+    <div><div class="ft-col-t">Контакти</div><ul class="ft-links"><li><a href="https://t.me/Dmitropahay" target="_blank">@Dmitropahay</a></li><li><a href="https://instagram.com/worldisyourit" target="_blank">@worldisyourit</a></li><li><a href="tel:+380965494301">+380965494301</a></li></ul></div>
+  </div>
+  <div class="ft-bot"><div class="ft-copy">© 2026 WORLD IS YOUR IT · Дмитро Пахай</div><div class="ft-creds">Львів · Вся Україна</div></div>
+</footer>
+</div>
+
+<!-- MODAL -->
+<div id="mol" onclick="closeModalOut(event)">
+  <div id="mb">
+    <button class="mcl" onclick="closeModal()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+    <div class="mt">Розрахувати вартість</div>
+    <div class="ms">Оберіть параметри — і отримайте орієнтовну ціну миттєво.</div>
+    <div class="ff" style="margin-bottom:12px"><label>Тип сайту</label>
+      <select id="m-type" oninput="calcModal()">
+        <option value="150">Лендінг (1 сторінка) — від $150</option>
+        <option value="300">Багатосторінковий сайт — від $300</option>
+        <option value="500">Інтернет-магазин — від $500</option>
+        <option value="400">Корпоративний сайт — від $400</option>
+      </select></div>
+    <div class="ff" style="margin-bottom:12px"><label>Терміновість</label>
+      <select id="m-urg" oninput="calcModal()">
+        <option value="0">Звичайний темп — без надбавки</option>
+        <option value="30">Терміново (3–5 днів) +$30</option>
+        <option value="60">Дуже терміново (1–2 дні) +$60</option>
+      </select></div>
+    <div class="ff" style="margin-bottom:4px"><label>Додатковий функціонал</label>
+      <select id="m-add" oninput="calcModal()">
+        <option value="0">Нічого зайвого</option>
+        <option value="30">Telegram-бот для заявок +$30</option>
+        <option value="60">Онлайн-оплата +$60</option>
+        <option value="40">Мультимовність (укр/eng) +$40</option>
+        <option value="80">Просунуте SEO +$80</option>
+      </select></div>
+    <div class="calc-r">
+      <div class="cr-label">Орієнтовна вартість</div>
+      <div class="cr-price" id="m-price">від $150</div>
+      <div class="cr-note">Точна ціна — після безкоштовного 10-хв бриф-дзвінка.</div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+      <a href="#" class="btn-p mag" style="font-size:.875rem;padding:12px 24px;text-decoration:none" onclick="goPage('contact');closeModal();return false">Замовити</a>
+      <a href="https://t.me/Dmitropahay" target="_blank" class="btn-s" style="font-size:.875rem;padding:12px 24px">Написати в Telegram</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══ DATA ═══
+const CASES=[
+  {
+    emoji:'🏠',bg:'linear-gradient(135deg,#0d1a0a,#1a2d12)',
+    niche:'Магазин шпалер',name:'ProShpalery',
+    url:'https://proshpalery.com.ua/',
+    desc:'Лендінг під ключ: створив односторінковий сайт, прописав базове SEO, допоміг придбати домен і підключив до безкоштовного хостингу.',
+    tags:['Лендінг','SEO','GitHub Pages','Домен']
+  },
+  {
+    emoji:'🚗',bg:'linear-gradient(135deg,#0a0d1a,#101828)',
+    niche:'Детейлінг-студія',name:'CarLux Detailing',
+    url:'https://www.carlux.com.ua/',
+    desc:'Редизайн існуючого сайту без втрати SEO-позицій. Оптимізація швидкості, підключення Telegram-боту для заявок та Google Analytics. Сайт піднявся вище в пошуку.',
+    tags:['Редизайн','Telegram-бот','Google Analytics','SEO','Швидкість']
+  },
+  {
+    emoji:'💆',bg:'linear-gradient(135deg,#180a1a,#200d1f)',
+    niche:'Косметологічний центр',name:'EsteticDerm',
+    url:'https://esteticderm.lviv.ua/',
+    desc:'Перенесення зі старого WordPress-сайту на новий без втрати позицій. Редизайн, оптимізація швидкості, Telegram-бот для заявок, підвищення позицій у Google.',
+    tags:['WordPress → Новий сайт','Редизайн','Telegram-бот','SEO']
+  }
+];
+
+const FAQS=[
+  {q:'Скільки часу займає розробка сайту?',a:'Лендінг — зазвичай 3–5 робочих днів. Багатосторінковий сайт — 5–14 днів. Інтернет-магазин або корпоративний сайт — від 10 до 30 днів, залежно від обсягу та функціоналу.'},
+  {q:'Що потрібно надати для старту?',a:'Лише короткий опис вашого бізнесу, нішу та ціль сайту. Складати технічне завдання не потрібно — я задам всі потрібні питання сам і запропоную рішення.'},
+  {q:'Чи є прихована доплата після погодження ціни?',a:'Ні. Ціна, яку я озвучую після бриф-дзвінка — фінальна. Доплати можуть бути лише якщо ви самі попросите додати щось, що не обговорювалось раніше.'},
+  {q:'Чи займаєтесь хостингом та доменом?',a:'Так. Допомагаю з вибором домену і підключенням хостингу. Також можу розмістити сайт безкоштовно на GitHub Pages — як proshpalery.com.ua.'},
+  {q:'Чи буде сайт адаптований під мобільні?',a:'Обов\'язково. Всі сайти тестую на різних пристроях та розмірах екрану — від телефону до великого монітора. Мобільна адаптація — базова вимога, не опція.'},
+  {q:'Чи є підтримка після запуску?',a:'Так. Пакет "Преміум" включає 1 місяць підтримки. Також є щомісячні плани підтримки від $30/міс — детальніше на сторінці Послуги.'},
+  {q:'Чому вас, а не фрілансера з Upwork?',a:'Реальні кейси — відкрийте proshpalery.com.ua, carlux.com.ua, esteticderm.lviv.ua і перевірте самі. Ви спілкуєтесь напряму зі мною — не з менеджером, не з командою. Відповідь протягом 1 години, без бюрократії.'},
+  {q:'Чи підключаєте Telegram-бот для заявок?',a:'Так. При замовленні пакету "Стандарт" або вище — підключаємо Telegram-бот. Коли клієнт заповнює форму на вашому сайті, ви миттєво отримуєте заявку в Telegram. Жодна не загубиться.'},
+];
+
+// ═══ PRELOADER ═══
+(function(){
+  const logo=document.getElementById('pl-logo'),fill=document.getElementById('pl-fill'),pct=document.getElementById('pl-pct'),pl=document.getElementById('pl');
+  setTimeout(()=>{logo.style.opacity='1'},100);
+  let p=0;
+  const iv=setInterval(()=>{
+    p+=Math.random()*30+30;
+    if(p>=100){p=100;clearInterval(iv);}
+    fill.style.width=p+'%';pct.textContent=Math.round(p)+'%';
+    if(p>=100){setTimeout(()=>{pl.style.opacity='0';pl.style.transform='translateY(-10px)';setTimeout(()=>{pl.style.display='none';onReady()},530)},200);}
+  },55);
+})();
+
+// ═══ CURSOR ═══
+(function(){
+  if(window.matchMedia('(pointer:coarse)').matches)return;
+  const r=document.getElementById('cr'),d=document.getElementById('cd');
+  let rx=0,ry=0,mx=0,my=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;d.style.left=mx+'px';d.style.top=my+'px'});
+  (function raf(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;r.style.left=rx+'px';r.style.top=ry+'px';requestAnimationFrame(raf)})();
+  document.addEventListener('mouseover',e=>{if(e.target.closest('a,button,[role=button],input,textarea,select'))document.body.classList.add('ch');else document.body.classList.remove('ch')});
+})();
+
+// ═══ GLOBE (реалістична Земля, WebGL) ═══
+function initGlobe(){
+  const c=document.getElementById('globe-c');if(!c)return;
+  const gl=c.getContext('webgl',{premultipliedAlpha:true,alpha:true,antialias:false});
+  if(!gl){initGlobe2D();return;}
+  const TEX={"day":"assets/tex/day.webp", "night":"assets/tex/night.webp", "cloud":"assets/tex/cloud.webp", "spec":"assets/tex/spec.webp"};
+  const vs='attribute vec2 a;varying vec2 v;void main(){v=a;gl_Position=vec4(a,0.,1.);}';
+  const fs=`precision highp float;varying vec2 v;
+uniform sampler2D tDay,tNight,tCloud,tSpec,tText;
+uniform float uRot,uTilt,uPx,uFade;
+const float R=.74;
+void main(){
+  vec2 p=v;float r=length(p);
+  vec3 L=normalize(vec3(-.5,.28,.82));
+  vec2 ld=normalize(L.xy);
+  float rimSide=clamp(dot(p/max(r,1e-4),ld)*.5+.55,.12,1.);
+  float go=r>R?exp(-(r-R)*10.)*.6*(1.-smoothstep(.78,.99,r)):0.;
+  float a=smoothstep(R,R-uPx,r);
+  vec3 col=vec3(0.);
+  if(r<R+.01){
+    float zz=sqrt(max(R*R-r*r,0.));
+    vec3 n=vec3(p,zz)/R;
+    float ct=cos(uTilt),st=sin(uTilt);
+    vec3 q=vec3(n.x,n.y*ct+n.z*st,-n.y*st+n.z*ct);
+    float lon=atan(q.x,q.z);
+    float lat=asin(clamp(q.y,-1.,1.));
+    vec2 uv=vec2((lon-uRot)/6.28318+.5,lat/3.14159+.5);
+    vec2 cuv=vec2((lon-uRot*1.18)/6.28318+.5,uv.y);
+    vec3 day=texture2D(tDay,uv).rgb;
+    day=mix(vec3(dot(day,vec3(.299,.587,.114))),day,1.15);
+    float spec=texture2D(tSpec,uv).r;
+    float cl=texture2D(tCloud,cuv).r;
+    float nl=texture2D(tNight,uv).r;
+    float diff=dot(n,L);
+    float lam=smoothstep(-.06,.9,diff);
+    vec3 surf=mix(day,vec3(1.),cl*.88);
+    col=surf*(.04+1.55*lam);
+    col+=vec3(.02,.035,.08)*day*(1.-smoothstep(-.1,.2,diff));
+    float term=exp(-pow(diff/.14,2.));
+    col+=vec3(1.,.42,.16)*term*.07*(.4+cl);
+    float night=1.-smoothstep(-.18,.06,diff);
+    col+=vec3(1.,.76,.42)*nl*night*(1.-cl*.75)*1.15;
+    vec3 H=normalize(L+vec3(0.,0.,1.));
+    float s=pow(max(dot(n,H),0.),140.)*spec*(1.-cl);
+    col+=vec3(1.,.95,.85)*s*.28*smoothstep(0.,.25,diff);
+    float fr=pow(1.-n.z,3.2);
+    col+=vec3(.22,.5,1.)*fr*(.12+1.25*smoothstep(-.35,.55,diff));
+    vec2 tuv=vec2(uv.x,lat/.7854+.5);
+    float tm=step(0.,tuv.y)*step(tuv.y,1.);
+    float ta=texture2D(tText,tuv).a*tm;
+    vec3 tcol=vec3(.93,.96,1.)*(.55+.55*lam)+vec3(.12,.25,.7)*(1.-lam)*.5;
+    col=mix(col,tcol,clamp(ta,0.,1.)*.95);
+    col*=uFade;
+  }
+  vec3 g=vec3(.28,.52,1.)*go*rimSide*uFade;
+  float ga=clamp(go*rimSide,0.,1.)*uFade;
+  gl_FragColor=vec4(col*a+g*(1.-a),a*uFade+ga*(1.-a));
+}`;
+  function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return null}return o}
+  const V=sh(gl.VERTEX_SHADER,vs),F=sh(gl.FRAGMENT_SHADER,fs);
+  if(!V||!F){initGlobe2D();return;}
+  const pr=gl.createProgram();gl.attachShader(pr,V);gl.attachShader(pr,F);gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)){initGlobe2D();return;}
+  gl.useProgram(pr);
+  const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+  const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  const U=n=>gl.getUniformLocation(pr,n);
+  const uRot=U('uRot'),uTilt=U('uTilt'),uPx=U('uPx'),uFade=U('uFade');
+  gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+  const names=['tDay','tNight','tCloud','tSpec'],keys=['day','night','cloud','spec'];
+  let loaded=0,ready=false,fade=0;
+  keys.forEach((k,i)=>{
+    const im=new Image();
+    im.onload=()=>{
+      const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);
+      gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+      gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+      gl.uniform1i(U(names[i]),i);
+      if(++loaded===5){ready=true}
+    };
+    im.src=TEX[k];
+  });
+  function makeText(){
+    const W=4096,H=512,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+    const x=cv.getContext('2d'),fam=getComputedStyle(document.body).fontFamily||'sans-serif',txt='WORLD IS YOUR IT';
+    x.textBaseline='middle';x.textAlign='center';
+    x.font='800 100px '+fam;try{x.letterSpacing='12px'}catch(e){}
+    const w=x.measureText(txt).width,fs=100*(W*140/360)/w;
+    x.font='800 '+fs+'px '+fam;try{x.letterSpacing=(fs*.12)+'px'}catch(e){}
+    x.fillStyle='#fff';x.shadowColor='rgba(130,175,255,.95)';x.shadowBlur=fs*.14;
+    [.25,.75].forEach(u=>x.fillText(txt,u*W,H/2+fs*.04));
+    const t=gl.createTexture();gl.activeTexture(gl.TEXTURE4);gl.bindTexture(gl.TEXTURE_2D,t);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,cv);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+    gl.uniform1i(U('tText'),4);
+    if(++loaded===5){ready=true}
+  }
+  (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(makeText);
+  let size=600,rot=2.1,mouse={x:.5,y:.5},sm={x:.5,y:.5},visible=true;
+  function resize(){
+    const s=Math.min(c.offsetWidth||600,c.offsetHeight||600),dpr=Math.min(window.devicePixelRatio||1,2);
+    size=s;c.width=Math.round(s*dpr);c.height=Math.round(s*dpr);
+    gl.viewport(0,0,c.width,c.height);
+    gl.uniform1f(uPx,Math.max(.004,3/(c.width/2)/1.0));
+  }
+  function draw(){
+    requestAnimationFrame(draw);
+    if(!ready||!visible)return;
+    sm.x+=(mouse.x-sm.x)*.05;sm.y+=(mouse.y-sm.y)*.05;
+    if(fade<1)fade=Math.min(1,fade+.02);
+    rot+=.0016;
+    gl.uniform1f(uRot,rot+(sm.x-.5)*.5);
+    gl.uniform1f(uTilt,-.33+(sm.y-.5)*.3);
+    gl.uniform1f(uFade,fade);
+    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  }
+  if(!window.matchMedia('(pointer:coarse)').matches)
+    document.addEventListener('mousemove',e=>{mouse.x=e.clientX/window.innerWidth;mouse.y=e.clientY/window.innerHeight});
+  if('IntersectionObserver' in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting}).observe(c);
+  new ResizeObserver(resize).observe(c);resize();draw();
+}
+
+function initGlobe2D(){
+  const c=document.getElementById('globe-c');if(!c)return;
+  const ctx=c.getContext('2d');
+  let w,h,pts=[],mouse={x:.5,y:.5},rot=0;
+  const N=200,gold=Math.PI*(3-Math.sqrt(5));
+  function resize(){
+    const sz=Math.min(c.offsetWidth||600,c.offsetHeight||600),dpr=window.devicePixelRatio||1;
+    c.width=sz*dpr;c.height=sz*dpr;ctx.scale(dpr,dpr);w=sz;h=sz;
+    pts=[];const r=Math.min(w,h)*.43;
+    for(let i=0;i<N;i++){const y=1-(i/(N-1))*2,rad=Math.sqrt(1-y*y),th=gold*i;pts.push({x:Math.cos(th)*rad,y,z:Math.sin(th)*rad,r});}
+  }
+  function proj(p,cx,cy,r,rt,tilt){
+    const cr=Math.cos(rt),sr=Math.sin(rt),ct=Math.cos(tilt),st=Math.sin(tilt);
+    const rx=p.x*cr-p.z*sr,rz=p.x*sr+p.z*cr,ry2=p.y*ct-rz*st,rz2=p.y*st+rz*ct,sc=(rz2+2)/3;
+    return{x:cx+rx*r*sc,y:cy+ry2*r*sc,z:rz2,sc};
+  }
+  function draw(){
+    ctx.clearRect(0,0,w,h);
+    const cx=w/2,cy=h/2,r=Math.min(w,h)*.43,tilt=-.25+(mouse.y-.5)*.35,off=(mouse.x-.5)*.5;
+    const pp=pts.map(p=>proj(p,cx,cy,r,rot+off,tilt));
+    for(let i=0;i<pp.length;i++)for(let j=i+1;j<pp.length;j++){
+      const a=pp[i],b=pp[j],d2=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d2<r*.36&&a.z>-.05&&b.z>-.05){
+        const al=(1-d2/(r*.36))*.14*Math.min(a.sc,b.sc);
+        ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+        ctx.strokeStyle=`rgba(79,124,255,${al.toFixed(3)})`;ctx.lineWidth=.65;ctx.stroke();
+      }
+    }
+    pp.forEach(p=>{
+      if(p.z<-.25)return;
+      const al=Math.max(0,(p.z+.25)/1.25)*p.sc;
+      ctx.beginPath();ctx.arc(p.x,p.y,1.7*p.sc,0,Math.PI*2);
+      ctx.fillStyle=`rgba(100,150,255,${(al*.8).toFixed(3)})`;ctx.fill();
+    });
+    ctx.save();ctx.font=`800 ${r*.18}px -apple-system,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillStyle='rgba(79,124,255,.05)';ctx.fillText('WVI',cx,cy);ctx.restore();
+    rot+=.0028;requestAnimationFrame(draw);
+  }
+  if(!window.matchMedia('(pointer:coarse)').matches)
+    document.addEventListener('mousemove',e=>{mouse.x=e.clientX/window.innerWidth;mouse.y=e.clientY/window.innerHeight});
+  new ResizeObserver(resize).observe(c);resize();draw();
+}
+
+// ═══ MARQUEE ═══
+function buildMarquee(){
+  const items=['САЙТИ ПІД КЛЮЧ','СТАРТ ВІД 3 ДНІВ','РЕАЛЬНІ КЕЙСИ','ВІД 150$','TELEGRAM-БОТ ДЛЯ ЗАЯВОК','БЕЗ ПЕРЕПЛАТ','БАЗОВЕ SEO В КОЖНОМУ ПАКЕТІ'];
+  const t=document.getElementById('mq-t');if(!t)return;
+  let h='';
+  for(let i=0;i<4;i++)items.forEach(it=>{h+=`<s2>${it}</s2><span class="dot">•</span>`;});
+  t.innerHTML=h;
+}
+
+// ═══ CASES HTML ═══
+function caseHTML(c){
+  return`<div class="case-card">
+    <div class="case-preview" style="background:${c.bg}">
+      <div class="emoji">${c.emoji}</div>
+      <img class="shot" src="assets/cases/${c.url.replace(/https?:\/\/(www\.)?/,'').split('.')[0]}.webp" alt="Скріншот сайту ${c.name}" loading="lazy" onerror="this.remove()">
+      <div class="site-label">
+        <a href="${c.url}" target="_blank" rel="noopener">${c.url.replace('https://','').replace('http://','').replace(/\/$/,'')}</a>
+        <div class="live-dot" title="Живий сайт"></div>
+      </div>
+    </div>
+    <div class="case-info">
+      <div class="case-niche">${c.niche}</div>
+      <div class="case-name">${c.name}</div>
+      <div class="case-desc">${c.desc}</div>
+    </div>
+    <div class="case-tags">${c.tags.map(t=>`<span class="ctag">${t}</span>`).join('')}</div>
+  </div>`;
+}
+function buildCases(){
+  const h=document.getElementById('cases-home'),f=document.getElementById('cases-full');
+  const html=CASES.map(caseHTML).join('');
+  if(h)h.innerHTML=html;
+  if(f)f.innerHTML=html;
+}
+
+// ═══ FAQ ═══
+function buildFaq(){
+  const el=document.getElementById('faq-list');if(!el)return;
+  el.innerHTML=FAQS.map((f,i)=>`<div class="faq-item"><button class="faq-q" onclick="toggleFaq(${i})"><span>${f.q}</span><span class="faq-arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg></span></button><div class="faq-a"><p>${f.a}</p></div></div>`).join('');
+}
+function toggleFaq(i){document.querySelectorAll('.faq-item')[i].classList.toggle('open')}
+
+// ═══ REVEAL ═══
+function initReveal(root){
+  const els=(root||document).querySelectorAll('.rv,.rvl,.rvr');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{if(e.isIntersecting){const d=parseInt(e.target.dataset.delay)||0;setTimeout(()=>e.target.classList.add('in'),d);obs.unobserve(e.target);}});
+  },{threshold:.1});
+  els.forEach(el=>{if(!el.classList.contains('in'))obs.observe(el);});
+}
+
+// ═══ TIMELINE ═══
+function initTimeline(){
+  const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('vis');obs.unobserve(x.target);}})},{threshold:.45});
+  document.querySelectorAll('.tl-step').forEach(s=>obs.observe(s));
+}
+
+// ═══ SPOTLIGHT ═══
+function initSpot(){
+  document.querySelectorAll('.bc,.brc').forEach(el=>{
+    el.addEventListener('mousemove',e=>{
+      const r=el.getBoundingClientRect();
+      el.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');
+      el.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');
+    });
+  });
+}
+
+// ═══ MAG ═══
+function initMag(){
+  if(window.matchMedia('(pointer:coarse)').matches)return;
+  document.querySelectorAll('.mag').forEach(b=>{
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.28}px,${(e.clientY-r.top-r.height/2)*.28}px)`;});
+    b.addEventListener('mouseleave',()=>b.style.transform='');
+  });
+}
+
+// ═══ ROUTER ═══
+function goPage(id){
+  if(!document.getElementById('page-'+id))return;
+  history.pushState(null,'',id==='home'?location.pathname+location.search:'#'+id);
+  showPage(id);
+}
+function showPage(id){
+  if(!document.getElementById('page-'+id))id='home';
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-a').forEach(a=>a.classList.toggle('active',a.dataset.page===id));
+  const pg=document.getElementById('page-'+id);
+  if(pg){pg.classList.add('active');window.scrollTo({top:0,behavior:'instant'});setTimeout(()=>initReveal(pg),40);}
+}
+
+function toggleMob(){
+  const m=document.getElementById('mmenu');m.style.display=(m.style.display==='flex')?'none':'flex';
+}
+
+// ═══ MODAL ═══
+function openModal(){document.getElementById('mol').classList.add('open');document.body.style.overflow='hidden';calcModal();}
+function closeModal(){document.getElementById('mol').classList.remove('open');document.body.style.overflow='';}
+function closeModalOut(e){if(e.target===document.getElementById('mol'))closeModal();}
+
+// ═══ CALCS ═══
+function calcIt(){
+  const base=parseInt(document.getElementById('c-type').value)||150;
+  const urg=parseInt(document.getElementById('c-urg').value)||0;
+  const add=parseInt(document.getElementById('c-add').value)||0;
+  document.getElementById('c-price').textContent='від $'+(base+urg+add);
+}
+function calcModal(){
+  const base=parseInt(document.getElementById('m-type').value)||150;
+  const urg=parseInt(document.getElementById('m-urg').value)||0;
+  const add=parseInt(document.getElementById('m-add').value)||0;
+  document.getElementById('m-price').textContent='від $'+(base+urg+add);
+}
+
+// ═══ FORMS ═══
+// Вставте сюди адрес вашого Cloudflare Worker (див. README). Якщо порожньо — заявка відкриється в Telegram.
+const LEAD_ENDPOINT='';
+const TG_USER='Dmitropahay';
+let _tt;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>t.classList.remove('show'),6000)}
+const val=id=>(document.getElementById(id)||{}).value?.trim()||'';
+async function sendLead(source,fields,btn){
+  const html=btn.innerHTML;btn.disabled=true;btn.textContent='Відправляємо…';
+  let ok=false;
+  if(LEAD_ENDPOINT){
+    try{const r=await fetch(LEAD_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({source,fields,page:location.href})});ok=r.ok}catch(e){}
+  }
+  btn.disabled=false;btn.innerHTML=html;
+  if(ok){toast('✅ Дякуємо! Заявку отримано — відповімо протягом години.');return true}
+  const txt=encodeURIComponent('Заявка з сайту ('+source+'):\n'+Object.entries(fields).filter(e=>e[1]).map(e=>e[0]+': '+e[1]).join('\n'));
+  toast('Відкриваємо Telegram — натисніть «Надіслати», і заявка в мене.');
+  setTimeout(()=>window.open('https://t.me/'+TG_USER+'?text='+txt,'_blank','noopener'),900);
+}
+function submitQ(btn){
+  const n=val('h-name'),c=val('h-ct');
+  if(!n||!c){toast("Будь ласка, заповніть ім'я та контакт.");return}
+  sendLead('головна',{"Ім'я":n,'Контакт':c,'Ніша':val('h-niche'),'Бюджет':val('h-bud'),'Ціль сайту':val('h-goal')},btn);
+}
+function submitContact(btn){
+  const n=val('c-name'),c=val('c-ct');
+  if(!n||!c){toast("Будь ласка, заповніть ім'я та контакт.");return}
+  sendLead('бриф',{"Ім'я":n,'Контакт':c,'Ніша':val('c-niche'),'Тип сайту':val('c-st'),'Бюджет':val('c-bud'),'Строк':val('c-dl'),'Опис':val('c-desc')},btn);
+}
+
+// ═══ COUNTERS ═══
+function initCounters(){
+  document.querySelectorAll('.sn').forEach(el=>{
+    const m=el.textContent.match(/^(\D*)(\d+)(.*)$/);if(!m)return;
+    const to=+m[2],t0=performance.now(),dur=1300;
+    (function tick(now){const p=Math.min((now-t0)/dur,1),e=1-Math.pow(1-p,3);el.textContent=m[1]+Math.round(to*e)+m[3];if(p<1)requestAnimationFrame(tick)})(t0);
+  });
+}
+window.addEventListener('popstate',()=>showPage(location.hash.slice(1)||'home'));
+
+// ═══ BOOT ═══
+function onReady(){
+  const h0=location.hash.slice(1);if(h0&&document.getElementById('page-'+h0))showPage(h0);
+  buildMarquee();buildCases();buildFaq();
+  initGlobe();initReveal();initTimeline();initSpot();initMag();initCounters();calcModal();calcIt();
+  // hero animate
+  const hi=document.getElementById('hi');
+  if(hi){hi.style.opacity='0';hi.style.transform='translateY(20px)';setTimeout(()=>{hi.style.transition='opacity .9s ease,transform .9s ease';hi.style.opacity='1';hi.style.transform='none';},600);}
+}
+</script>
+</body>
+</html>
