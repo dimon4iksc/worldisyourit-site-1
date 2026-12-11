@@ -201,7 +201,7 @@
     p.querySelectorAll('[data-e]').forEach(function (c) { c.onchange = function () { st.extras[c.dataset.e] = c.checked; paintParams(); }; });
   }
 
-  var CAPS = ['Крок 1 з 3 · послуга', 'Крок 2 з 3 · параметри', 'Крок 3 з 3 · контакт', ''];
+  var CAPS = ['Крок 1 / 3 · послуга', 'Крок 2 / 3 · параметри', 'Крок 3 / 3 · контакт', ''];
   function go(n) {
     if (n < 0) return;
     step = n;
