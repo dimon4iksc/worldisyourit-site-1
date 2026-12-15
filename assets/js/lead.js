@@ -83,7 +83,7 @@
       '.lm-ex{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--l-bd,rgba(120,160,255,.18));font-size:14px;cursor:pointer}',
       '.lm-ex input{width:18px;height:18px;accent-color:var(--l-acs,#2474d7)}',
       '.lm-ex span{flex:1}.lm-ex em{font-style:normal;color:var(--l-mut,#8d9bc4)}',
-      '.lm-sum{margin-top:16px;padding:16px;border-radius:18px;background:var(--l-soft,rgba(79,143,240,.1));display:flex;justify-content:space-between;align-items:flex-end;gap:12px}',
+      '.lm-sum{margin-top:16px;padding:16px;border-radius:18px;background:linear-gradient(var(--l-soft,rgba(79,143,240,.1)),var(--l-soft,rgba(79,143,240,.1))),var(--l-bg,#0a1030);position:sticky;bottom:0;z-index:2;box-shadow:0 -14px 20px -6px var(--l-bg,#0a1030);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}',
       '.lm-sum small{display:block;font-size:12px;color:var(--l-mut,#8d9bc4)}',
       '.lm-sum strong{font-size:26px;letter-spacing:-.02em;display:block}',
       '.lm-sum .r{text-align:right}',
@@ -104,6 +104,8 @@
       '@keyframes lmPop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}',
       '.lm-done h4{font-size:22px;margin:0 0 8px}.lm-done p{color:var(--l-mut,#8d9bc4);margin:0 auto;max-width:360px;line-height:1.5}',
       '.lm-trust{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:12.5px;color:var(--l-mut,#8d9bc4);padding:0 24px 16px}',
+      '@media(max-width:640px){.lm-trust{font-size:11.5px;gap:6px 12px;padding:8px 18px 10px}.lm-sum{flex-direction:column;align-items:flex-start;gap:4px;padding:12px 16px}.lm-sum .r{text-align:left}.lm-sum strong{font-size:24px}}',
+      '.lm-sum strong{white-space:nowrap}',
       '.lm-tz{display:block;margin-top:12px;padding:12px 14px;border-radius:14px;border:1px dashed var(--l-bd,rgba(120,160,255,.3));color:var(--l-acs,#7fb2ff);font-weight:700;font-size:14px;text-decoration:none}',
       '.lm-tz:hover{background:var(--l-soft,rgba(79,143,240,.1))}',
       'body.lm-lock{overflow:hidden}'
