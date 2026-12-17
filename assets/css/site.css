@@ -438,3 +438,5 @@ h1,h2,h3{font-weight:700}
 .bf-wrap{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start}.bf-wrap>*{min-width:0}
 @media(max-width:980px){.bf-wrap{grid-template-columns:1fr}.bf-side{position:static;grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.bf-top,.bf-body,.bf-nav{padding-left:18px;padding-right:18px}.bf-prog{margin:0 18px}.bf-steps{padding:14px 18px 4px}.bf-nav{flex-wrap:wrap}.bf-nav .btn-p{width:100%;order:-1;margin:0}.bf-nav .btn-o{flex:1}.bf-side{grid-template-columns:1fr}.bf-steps span{display:none}.bf-steps button{padding:4px}.bf-steps button.on span{display:inline;padding-right:8px}}
+
+.mega .mnote{grid-column:span 2;margin:2px 4px 6px;padding:10px 14px;border-radius:16px;background:#eef9f1;color:#1d6b3a;font-size:13px;font-weight:600;line-height:1.4}

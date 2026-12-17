@@ -6,10 +6,10 @@
 (function () {
   var SERVICES = {
     site:     { t: 'Новий сайт',            s: 'Лендінг, багатосторінковий, магазин', ic: '◱' },
-    ads:      { t: 'Google Ads + Карти',    s: 'Реклама сайту і мітка на картах',    ic: '◎' },
-    maps:     { t: 'Тільки Google Карти',   s: 'Профіль компанії на картах',         ic: '⌖' },
+    ads:      { t: 'Реклама сайту',         s: 'Тільки сайт або сайт + Google Карти', ic: '◎' },
+    maps:     { t: 'Реклама на Google Картах', s: 'Без сайту — дзвінки і маршрути',   ic: '⌖' },
     seo:      { t: 'SEO-просування',        s: 'Разово або щомісяця',                ic: '⌕' },
-    redesign: { t: 'Редизайн / з WordPress', s: 'Без втрати позицій у Google',        ic: '↻' },
+    redesign: { t: 'Редизайн / переїзд',    s: 'Без втрати позицій у Google',        ic: '↻' },
     support:  { t: 'Підтримка сайту',       s: 'Правки, моніторинг, контент',        ic: '✓' },
     unknown:  { t: 'Ще не знаю',            s: 'Порадимо, з чого почати',            ic: '?' }
   };
@@ -24,7 +24,7 @@
     { k: 'corp',  t: 'Корпоративний',      p: 23000, d: '2–4 тижні' },
     { k: 'shop',  t: 'Інтернет-магазин',   p: 32200, d: '3–6 тижнів' }
   ];
-  /* Пакети з /services/google-ads/: Ads (сайт + мітка) і окремо лише Google Карти */
+  /* Пакети: реклама сайту (тільки сайт або сайт + Карти) — p, реклама тільки на Картах — maps */
   var ADS = [
     { k: '1', t: '1 місяць',  p: 6500,  maps: 4500 },
     { k: '3', t: '3 місяці',  p: 15000, maps: 11000 },
@@ -38,7 +38,7 @@
   ];
   var fmt = function (n) { return n.toLocaleString('uk-UA').replace(/,/g, ' ') + ' грн'; };
 
-  var st = { svc: null, type: 'land', ads: '3', seo: 'month', extras: {}, name: '', contact: '', ch: 'tg', note: '' };
+  var st = { svc: null, type: 'land', ads: '3', adw: 'site', seo: 'month', extras: {}, name: '', contact: '', ch: 'tg', note: '' };
   var root, step = 0;
 
   function css() {
@@ -169,7 +169,7 @@
   }
 
   function total() {
-    if (st.svc === 'ads' || st.svc === 'maps') { var a = ADS.filter(function (x) { return x.k === st.ads; })[0]; return { v: st.svc === 'maps' ? a.maps : a.p, unit: ' за ' + a.t, note: st.svc === 'ads' ? 'рекламний бюджет — окремо, напряму в Google' : 'без рекламного бюджету' }; }
+    if (st.svc === 'ads' || st.svc === 'maps') { var a = ADS.filter(function (x) { return x.k === st.ads; })[0]; return { v: st.svc === 'maps' ? a.maps : a.p, unit: ' за ' + a.t, note: 'рекламний бюджет — окремо, напряму в Google' }; }
     if (st.svc === 'support') return { v: 1400, unit: '/міс', note: 'або разові задачі за домовленістю' };
     if (st.svc === 'seo') { var s = SEO.filter(function (x) { return x.k === st.seo; })[0]; return { v: s.p, unit: s.u, note: s.k === 'once' ? 'аудит + виправлення, 1 раз' : 'робота щомісяця + звіт' }; }
     if (st.svc === 'unknown') return { v: 0, unit: '', note: 'порадимо після короткої розмови' };
@@ -185,7 +185,7 @@
       html += '<div class="lm-lbl">Додатково</div>' + EXTRAS.map(function (e) { return '<label class="lm-ex"><input type="checkbox" data-e="' + e.k + '"' + (st.extras[e.k] ? ' checked' : '') + '><span>' + e.t + '</span><em>+' + fmt(e.p) + '</em></label>'; }).join('');
     } else if (st.svc === 'ads' || st.svc === 'maps') {
       html += '<div class="lm-lbl">Пакет</div><div class="lm-row">' + ADS.map(function (a) { return '<button type="button" class="lm-chip' + (st.ads === a.k ? ' sel' : '') + '" data-a="' + a.k + '">' + a.t + '</button>'; }).join('') + '</div>' +
-        '<div class="lm-lbl">Що рекламуємо</div><div class="lm-row"><button type="button" class="lm-chip' + (st.svc === 'ads' ? ' sel' : '') + '" data-m="ads">Сайт + мітка на картах</button><button type="button" class="lm-chip' + (st.svc === 'maps' ? ' sel' : '') + '" data-m="maps">Тільки Google Карти</button></div>';
+        '<div class="lm-lbl">Що рекламуємо</div><div class="lm-row"><button type="button" class="lm-chip' + (st.svc === 'maps' ? ' sel' : '') + '" data-m="maps">Тільки Google Карти</button><button type="button" class="lm-chip' + (st.svc === 'ads' && st.adw === 'site' ? ' sel' : '') + '" data-m="ads" data-w="site">Тільки сайт</button><button type="button" class="lm-chip' + (st.svc === 'ads' && st.adw === 'both' ? ' sel' : '') + '" data-m="ads" data-w="both">Сайт + Google Карти</button></div>';
     } else if (st.svc === 'seo') {
       html += '<div class="lm-lbl">Формат</div><div class="lm-row">' + SEO.map(function (s) { return '<button type="button" class="lm-chip' + (st.seo === s.k ? ' sel' : '') + '" data-o="' + s.k + '">' + s.t + '</button>'; }).join('') + '</div>' +
         '<p class="lm-q">' + (st.seo === 'once' ? 'Технічний аудит, виправлення помилок, мета-теги, швидкість, Search Console.' : 'Щомісяця: технічні правки, контент під запити, локальне SEO, звіт про позиції.') + '</p>';
@@ -196,7 +196,7 @@
     html += '<div class="lm-sum"><div><small>Орієнтовна вартість</small><strong>' + (t.v ? 'від ' + fmt(t.v) + '<small style="display:inline;font-size:13px"> ' + t.unit + '</small>' : 'безкоштовна консультація') + '</strong></div><div class="r"><small>' + t.note + '</small></div></div>' +
       (st.svc !== 'unknown' ? '<a class="lm-tz" href="/brief/?s=' + st.svc + '">Хочете точну ціну? Заповніть детальне ТЗ →</a>' : '');
     p.innerHTML = html;
-    p.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { st.svc = b.dataset.m; paintSvc(); paintParams(); }; });
+    p.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { st.svc = b.dataset.m; if (b.dataset.w) st.adw = b.dataset.w; paintSvc(); paintParams(); }; });
     p.querySelectorAll('[data-o]').forEach(function (b) { b.onclick = function () { st.seo = b.dataset.o; paintParams(); }; });
     p.querySelectorAll('[data-t]').forEach(function (b) { b.onclick = function () { st.type = b.dataset.t; paintParams(); }; });
     p.querySelectorAll('[data-a]').forEach(function (b) { b.onclick = function () { st.ads = b.dataset.a; paintParams(); }; });
@@ -232,7 +232,7 @@
     if (!okN || !okC) return;
     var t = total(), svc = SERVICES[st.svc] || SERVICES.unknown, det = '';
     if (st.svc === 'site' || st.svc === 'redesign') det = TYPES.filter(function (x) { return x.k === st.type; })[0].t + EXTRAS.filter(function (e) { return st.extras[e.k]; }).map(function (e) { return ' + ' + e.t; }).join('');
-    else if (st.svc === 'ads' || st.svc === 'maps') det = ADS.filter(function (x) { return x.k === st.ads; })[0].t;
+    else if (st.svc === 'ads' || st.svc === 'maps') det = (st.svc === 'maps' ? 'Тільки Google Карти' : st.adw === 'both' ? 'Сайт + Google Карти' : 'Тільки сайт') + ' · ' + ADS.filter(function (x) { return x.k === st.ads; })[0].t;
     else if (st.svc === 'seo') det = SEO.filter(function (x) { return x.k === st.seo; })[0].t;
     var fields = { "Ім'я": n.value, 'Контакт': c.value, "Зв'язок": { tg: 'Telegram', tel: 'Дзвінок', viber: 'Viber', mail: 'Email' }[st.ch], 'Послуга': svc.t, 'Параметри': det, 'Орієнтовно': t.v ? 'від ' + fmt(t.v) + t.unit : '', 'Про бізнес': root.querySelector('#lm-note').value };
     var nx = root.querySelector('#lm-next'); nx.disabled = true; nx.textContent = 'Відправляємо…';
