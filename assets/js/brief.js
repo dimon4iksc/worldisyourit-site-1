@@ -199,7 +199,7 @@
     return s.trim();
   }
   function text() {
-    var out = ['ТЗ: ' + B[svc], ''];
+    var out = ['ТЗ: ' + B[svc], 'Знижка: −10% (замовлення через сайт)', ''];
     secs().forEach(function (sec) {
       var rows = sec.f.map(function (f) { var v = val(sec, f); return v ? '• ' + f.l + ': ' + v : ''; }).filter(Boolean);
       if (rows.length) { out.push('▸ ' + sec.t.toUpperCase()); out = out.concat(rows); out.push(''); }
@@ -218,6 +218,7 @@
       cur[key] = v; len += key.length + v.length + 4;
     }); });
     parts.push(cur);
+    parts[0]['Знижка'] = '−10% (замовлення через сайт)';
     var btn = $('#bf-next'); btn.disabled = true; btn.textContent = 'Відправляємо…';
     var name = val(S[0], S[0].f[0]);
     var chain = Promise.resolve(true);

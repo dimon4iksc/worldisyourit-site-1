@@ -440,3 +440,8 @@ h1,h2,h3{font-weight:700}
 @media(max-width:560px){.bf-top,.bf-body,.bf-nav{padding-left:18px;padding-right:18px}.bf-prog{margin:0 18px}.bf-steps{padding:14px 18px 4px}.bf-nav{flex-wrap:wrap}.bf-nav .btn-p{width:100%;order:-1;margin:0}.bf-nav .btn-o{flex:1}.bf-side{grid-template-columns:1fr}.bf-steps span{display:none}.bf-steps button{padding:4px}.bf-steps button.on span{display:inline;padding-right:8px}}
 
 .mega .mnote{grid-column:span 2;margin:2px 4px 6px;padding:10px 14px;border-radius:16px;background:#eef9f1;color:#1d6b3a;font-size:13px;font-weight:600;line-height:1.4}
+
+.disc{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 16px 8px 8px;border-radius:999px;background:rgba(46,204,113,.12);border:1px solid rgba(46,204,113,.35);color:#c9f7da;font-size:14px;font-weight:600}
+.disc b{background:#22c55e;color:#04210f;border-radius:999px;padding:4px 10px;font-weight:800}
+.paper .disc,.phero.light .disc{color:#17663a}
+.dtag{display:inline-block;vertical-align:middle;margin-left:6px;background:#22c55e;color:#04210f;border-radius:999px;padding:2px 9px;font-size:13px;font-weight:800}

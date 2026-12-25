@@ -86,6 +86,7 @@
       '.lm-sum{margin-top:16px;padding:16px;border-radius:18px;background:linear-gradient(var(--l-soft,rgba(79,143,240,.1)),var(--l-soft,rgba(79,143,240,.1))),var(--l-bg,#0a1030);position:sticky;bottom:0;z-index:2;box-shadow:0 -14px 20px -6px var(--l-bg,#0a1030);display:flex;justify-content:space-between;align-items:flex-end;gap:12px}',
       '.lm-sum small{display:block;font-size:12px;color:var(--l-mut,#8d9bc4)}',
       '.lm-sum strong{font-size:26px;letter-spacing:-.02em;display:block}',
+      '.lm-d{display:flex;align-items:center;gap:6px;margin-top:6px;font-size:13px;font-weight:700;color:#5ee08f}.lm-d b{background:#22c55e;color:#04210f;border-radius:999px;padding:1px 7px;font-size:12px}.lm-disc{margin-top:16px;padding:10px 14px;border-radius:14px;background:#e9f9ef;color:#17663a;font-size:13.5px}.lm-disc b{background:#1f9d55;color:#fff;border-radius:8px;padding:2px 7px;margin-right:6px}.lm-disc strong{font-size:14px}',
       '.lm-sum .r{text-align:right}',
       '.lm-f{display:block;margin-bottom:12px}',
       '.lm-f span{display:block;font-size:13px;color:var(--l-mut,#8d9bc4);margin-bottom:6px}',
@@ -193,7 +194,7 @@
       html += '<p class="lm-q">' + (st.svc === 'support' ? 'Правки, оновлення контенту, моніторинг і резервні копії.' : 'Розкажіть коротко про бізнес на наступному кроці — підкажемо оптимальний старт.') + '</p>';
     }
     var t = total();
-    html += '<div class="lm-sum"><div><small>Орієнтовна вартість</small><strong>' + (t.v ? 'від ' + fmt(t.v) + '<small style="display:inline;font-size:13px"> ' + t.unit + '</small>' : 'безкоштовна консультація') + '</strong></div><div class="r"><small>' + t.note + '</small></div></div>' +
+    html += '<div class="lm-sum"><div><small>Орієнтовна вартість</small><strong>' + (t.v ? 'від ' + fmt(t.v) + '<small style="display:inline;font-size:13px"> ' + t.unit + '</small>' : 'безкоштовна консультація') + '</strong>' + (t.v ? '<span class="lm-d"><b>−10%</b> через сайт: від ' + fmt(Math.round(t.v * 0.9 / 10) * 10) + (t.unit ? ' ' + t.unit : '') + '</span>' : '') + '</div><div class="r"><small>' + t.note + '</small></div></div>' +
       (st.svc !== 'unknown' ? '<a class="lm-tz" href="/brief/?s=' + st.svc + '">Хочете точну ціну? Заповніть детальне ТЗ →</a>' : '');
     p.innerHTML = html;
     p.querySelectorAll('[data-m]').forEach(function (b) { b.onclick = function () { st.svc = b.dataset.m; if (b.dataset.w) st.adw = b.dataset.w; paintSvc(); paintParams(); }; });
@@ -234,7 +235,7 @@
     if (st.svc === 'site' || st.svc === 'redesign') det = TYPES.filter(function (x) { return x.k === st.type; })[0].t + EXTRAS.filter(function (e) { return st.extras[e.k]; }).map(function (e) { return ' + ' + e.t; }).join('');
     else if (st.svc === 'ads' || st.svc === 'maps') det = (st.svc === 'maps' ? 'Тільки Google Карти' : st.adw === 'both' ? 'Сайт + Google Карти' : 'Тільки сайт') + ' · ' + ADS.filter(function (x) { return x.k === st.ads; })[0].t;
     else if (st.svc === 'seo') det = SEO.filter(function (x) { return x.k === st.seo; })[0].t;
-    var fields = { "Ім'я": n.value, 'Контакт': c.value, "Зв'язок": { tg: 'Telegram', tel: 'Дзвінок', viber: 'Viber', mail: 'Email' }[st.ch], 'Послуга': svc.t, 'Параметри': det, 'Орієнтовно': t.v ? 'від ' + fmt(t.v) + t.unit : '', 'Про бізнес': root.querySelector('#lm-note').value };
+    var fields = { "Ім'я": n.value, 'Контакт': c.value, "Зв'язок": { tg: 'Telegram', tel: 'Дзвінок', viber: 'Viber', mail: 'Email' }[st.ch], 'Послуга': svc.t, 'Параметри': det, 'Орієнтовно': t.v ? 'від ' + fmt(t.v) + t.unit : '', 'Знижка': '−10% (замовлення через сайт)' + (t.v ? ' → від ' + fmt(Math.round(t.v * 0.9 / 10) * 10) + t.unit : ''), 'Про бізнес': root.querySelector('#lm-note').value };
     var nx = root.querySelector('#lm-next'); nx.disabled = true; nx.textContent = 'Відправляємо…';
     var send = window.WIY && WIY.sendLead ? WIY.sendLead('калькулятор', fields) : Promise.resolve(true);
     send.then(function () {
